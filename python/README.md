@@ -1,6 +1,6 @@
 # Python Visualization & Everyday Data Guide
 
-Copy-paste `matplotlib` chart scripts, reusable AI prompts, honest Indian food-label audits, and practical INR/GST Python helpers - no setup bloat, just run and adapt.
+Copy-paste `matplotlib` chart scripts, real visual output previews, honest Indian food-label audits, and practical INR/GST Python helpers. No setup bloat, just run and adapt.
 
 > **Back to Hub:** [All AI Research Notes](../README.md) · **Live Site:** [pro-bhavesh-kurhade.github.io/ai-research-notes](https://pro-bhavesh-kurhade.github.io/ai-research-notes/)
 
@@ -9,9 +9,9 @@ Copy-paste `matplotlib` chart scripts, reusable AI prompts, honest Indian food-l
 | Section | What's Inside |
 |---|---|
 | [Quick Setup](#quick-setup) | Install `matplotlib` and save high-res PNGs |
-| [1. Horizontal Diverging Bar Charts](#1-horizontal-diverging-bar-charts) | 3 reusable AI prompts, `barh()` starter, `FancyBboxPatch` market & GDP charts |
-| [2. Anti-Yes-Man Food Label Audits](#2-anti-yes-man-food-label-audits) | McCain Aloo Tikki, Amul vs. Delicious Spread, 4-Brand Ghee showdown |
-| [3. Useful Indian-Context Examples](#3-useful-indian-context-examples) | INR Monthly Budget chart, SIP Corpus Calculator, GST Inclusive/Exclusive Splitter |
+| [1. Horizontal Diverging Bar Charts](#1-horizontal-diverging-bar-charts) | 1 simple prompt + clean 5-year Indian vs. global market returns chart with PNG preview |
+| [2. Anti-Yes-Man Food Label Audits](#2-anti-yes-man-food-label-audits) | McCain Aloo Tikki, Amul vs. Delicious Spread, 4-Brand Ghee showdown (with PNG previews) |
+| [3. Useful Indian-Context Examples](#3-useful-indian-context-examples) | INR Monthly Budget chart (with PNG preview), SIP Corpus Calculator, GST Splitter |
 
 ## Quick Setup
 
@@ -22,7 +22,7 @@ pip install matplotlib
 To export any chart below as a crisp PNG instead of only previewing it on screen, replace `plt.show()` with:
 
 ```python
-plt.savefig("chart.png", dpi=300, bbox_inches="tight")
+plt.savefig("chart.png", dpi=160, bbox_inches="tight")
 ```
 
 ## 1. Horizontal Diverging Bar Charts
@@ -31,65 +31,20 @@ A **Horizontal Diverging Bar Chart** (positive/negative horizontal bar chart) sp
 
 **Why code beats AI image generators:** `matplotlib` keeps every number, bar length, and label 100% mathematically accurate.
 
-### Reusable AI Prompts
+### Simple Reusable Prompt
 
-**Simple Everyday One-Liner:**
 ```text
-Make a clean Python horizontal bar chart with rounded ends, green bars going right for plus numbers, red bars going left for minus numbers, bold labels beside them, and no border lines for [YOUR DATA].
+Make a clean Python matplotlib horizontal diverging bar chart for [YOUR DATA].
+- Center vertical line at 0
+- Green bars going right for positive values, red bars going left for negative values
+- Bold value labels outside each bar matching the bar color
+- Hide all borders and gridlines, keep labels sharp and readable
+- Save as a high-res PNG (dpi=160, bbox_inches="tight")
 ```
 
-**Publication-Grade One-Liner:**
-```text
-Generate a clean, publication-grade Python matplotlib horizontal diverging bar chart for [PASTE YOUR DATA HERE] using rounded bar corners (FancyBboxPatch), a subtle central zero-line, emerald green bars for positive values and crimson red bars for negative values, bold matching value labels outside each bar, zero chart borders or gridlines, and high-DPI PNG export.
-```
+### Example: 5-Year Indian vs. Global Share Market Returns (Dec 2021 - Dec 2026)
 
-**HTML / SVG Interactive Version:**
-```text
-Create a clean, standalone HTML/SVG horizontal diverging bar chart with rounded bar corners on a white rounded card. Show labels on the left, a vertical center zero-line, green bars extending right for positive values, and red bars extending left for negative values with bold colored percentage labels beside each bar.
-```
-
-### Quick Starter (`barh()` - Sample Data)
-
-Replace `labels` and `values` with your own numbers:
-
-```python
-import matplotlib.pyplot as plt
-
-labels = ['Asset A', 'Asset B', 'Asset C', 'Asset D', 'Asset E', 'Asset F', 'Asset G', 'Asset H']
-values = [-2.40, -1.15, -0.35, 0.80, 1.45, 2.10, 3.30, 5.85]
-colors = ['#D92D20' if x < 0 else '#16A34A' for x in values]
-
-fig, ax = plt.subplots(figsize=(7.5, 4.8))
-bars = ax.barh(labels, values, color=colors, height=0.6)
-ax.axvline(0, color='#CBD5E1', linewidth=1.2)
-ax.set_xlim(min(values) - 1.8, max(values) + 1.8)
-ax.set_title('Sample 1-Day % Change', loc='left', fontweight='bold', pad=12)
-
-for bar, val in zip(bars, values):
-    offset = 0.18 if val >= 0 else -0.18
-    align = 'left' if val >= 0 else 'right'
-    color = '#16A34A' if val >= 0 else '#D92D20'
-    ax.text(
-        val + offset,
-        bar.get_y() + bar.get_height() / 2,
-        f'{val:+.2f}%',
-        va='center',
-        ha=align,
-        color=color,
-        fontweight='bold',
-        fontsize=9,
-    )
-
-ax.spines[['top', 'right', 'bottom', 'left']].set_visible(False)
-ax.xaxis.set_visible(False)
-ax.tick_params(axis='y', length=0, pad=8)
-plt.tight_layout()
-plt.show()
-```
-
-### Rounded Pill Ends (`FancyBboxPatch`) - 5-Year Global Share Market Performance
-
-Cumulative local-currency price returns (Dec 2021 – Dec 2026) across major benchmark indices:
+Cumulative local-currency price returns across major benchmark indices:
 
 | Economy | Benchmark Index | 5-Year Return (%) | 5-Year CAGR (%) |
 |---|---|---:|---:|
@@ -102,9 +57,12 @@ Cumulative local-currency price returns (Dec 2021 – Dec 2026) across major ben
 | China | SSE Composite | -0.03% | -0.01% |
 | Indonesia | IDX Composite | -21.31% | -4.68% |
 
+**Output Preview:**
+
+![5-Year Share Market Performance Horizontal Diverging Bar Chart](./diverging-market-returns.png)
+
 ```python
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch
 
 data = [
     ("Japan (Nikkei 225)", 106.22),
@@ -121,97 +79,42 @@ data = [
 data.sort(key=lambda x: x[1])
 economies = [item[0] for item in data]
 values = [item[1] for item in data]
+colors = ["#DC2626" if x < 0 else "#16A34A" for x in values]
 
-POS_COLOR = "#16A34A"
-NEG_COLOR = "#DC2626"
-
-fig, ax = plt.subplots(figsize=(10.5, 6), dpi=150)
+fig, ax = plt.subplots(figsize=(10, 5.6), dpi=160)
 fig.patch.set_facecolor("white")
 ax.set_facecolor("white")
 
-bar_height = 0.55
+bars = ax.barh(economies, values, color=colors, height=0.58)
+ax.axvline(0, color="#CBD5E1", linewidth=1.3, zorder=0)
 
-for i, (economy, val) in enumerate(zip(economies, values)):
-    color = POS_COLOR if val >= 0 else NEG_COLOR
-    x_start = 0 if val >= 0 else val
-    # Enforce minimum visual width so near-zero values remain visible
-    width = max(abs(val), 0.8)
-    if val < 0:
-        x_start = -width
-
-    fancy_bar = FancyBboxPatch(
-        (x_start, i - bar_height / 2),
-        width,
-        bar_height,
-        boxstyle="round,pad=0,rounding_size=0.25",
-        facecolor=color,
-        edgecolor="none",
-        mutation_aspect=0.12,
-    )
-    ax.add_patch(fancy_bar)
-
+for bar, val in zip(bars, values):
     offset = 2.0 if val >= 0 else -2.0
-    ha = "left" if val >= 0 else "right"
-    label_text = f"+{val:.2f}%" if val > 0 else f"{val:.2f}%"
-
+    align = "left" if val >= 0 else "right"
+    color = "#16A34A" if val >= 0 else "#DC2626"
+    label = f"+{val:.2f}%" if val > 0 else f"{val:.2f}%"
     ax.text(
         val + offset,
-        i,
-        label_text,
+        bar.get_y() + bar.get_height() / 2,
+        label,
         va="center",
-        ha=ha,
-        fontsize=10,
-        fontweight="bold",
+        ha=align,
         color=color,
+        fontweight="bold",
+        fontsize=9.5,
     )
 
-ax.set_yticks(range(len(economies)))
-ax.set_yticklabels(economies, fontsize=10.5, fontweight="bold", color="#1F2937")
-
-min_val, max_val = min(values), max(values)
-ax.set_xlim(min_val - 22, max_val + 22)
-ax.set_ylim(-0.8, len(economies) - 0.2)
-ax.axvline(0, color="#D1D5DB", linewidth=1.2, zorder=0)
-
-for spine in ax.spines.values():
-    spine.set_visible(False)
-
-ax.tick_params(axis="both", which="both", length=0, labelbottom=False)
-
-ax.text(
-    min_val - 22,
-    len(economies) + 0.35,
-    "5-Year Share Market Performance (Dec 2021 - Dec 2026)",
-    fontsize=14,
-    fontweight="bold",
-    color="#111827",
-)
-ax.text(
-    min_val - 22,
-    len(economies) - 0.05,
-    "Cumulative local-currency price return (%) across major benchmark indices",
-    fontsize=9.5,
-    color="#6B7280",
-)
-
+ax.set_xlim(min(values) - 22, max(values) + 22)
+ax.set_title("5-Year Share Market Performance (Dec 2021 - Dec 2026)", loc="left", fontsize=13, fontweight="bold", pad=22, color="#111827")
+ax.text(0, 1.02, "Cumulative local-currency price return (%) across major benchmark indices", transform=ax.transAxes, fontsize=9, color="#6B7280")
+ax.spines[["top", "right", "bottom", "left"]].set_visible(False)
+ax.xaxis.set_visible(False)
+ax.tick_params(axis="y", length=0, pad=10, labelsize=10)
+plt.setp(ax.get_yticklabels(), fontweight="bold", color="#1F2937")
 plt.tight_layout()
+plt.savefig("diverging-market-returns.png", dpi=160, bbox_inches="tight", facecolor="white")
 plt.show()
 ```
-
-### Swap-In Dataset: Global Real GDP Growth (2026)
-
-*Source: IMF World Economic Outlook (October 2026).* To plot this with the rounded script above, swap `data` and adjust `mutation_aspect=0.35` and `xlim` padding to `±4.0`.
-
-| Economy | 2026 Real GDP Growth (%) | Economy | 2026 Real GDP Growth (%) |
-|---|---:|---|---:|
-| Vietnam | +8.4% | United Kingdom | +1.3% |
-| India | +7.0% | Japan | +0.7% |
-| Indonesia | +5.1% | Bolivia | -3.0% |
-| China | +4.5% | Saudi Arabia | -3.3% |
-| World Average | +3.1% | UAE | -3.9% |
-| United States | +2.3% | Iran | -7.6% |
-| Brazil | +2.2% | Kuwait | -16.7% |
-| Germany | +1.3% | | |
 
 ## 2. Anti-Yes-Man Food Label Audits
 
@@ -231,56 +134,62 @@ Honest FSSAI label and nutrition breakdowns of everyday Indian packaged foods, p
 - **McCain Crispons (Onion Rings):** NOVA 4 ultra-processed snack - **39.5% real onion** (+5% dehydrated onion), rest is refined wheat flour (*maida*), maize starch, **refined palm oil**, and flavor enhancers (**INS 627, INS 631**). Packs **263 kcal**, **14.43g fat**, and **479mg sodium** per 100g.
 - **McCain Aloo Tikki (Burger Patty):** Cleaner recipe - **77% real potato**, maize starch, *poha*, and kitchen spices. **Zero maida, zero MSG**, only acidity regulators (**INS 260, INS 330**) from spice pastes. Still par-fried in **palmolein oil** (**164.5 kcal**, **6.5g fat**, **482mg sodium** per 100g).
 
+**Output Preview:**
+
+![McCain Aloo Tikki Honest Ingredient Breakdown](./mccain-aloo-tikki.png)
+
 ```python
 import matplotlib.pyplot as plt
 
 labels = [
-    'Real Potato (77.0%) - Whole Food',
-    'Maize Starch & Poha (11.5%) - Refined Carbs',
-    'Palmolein Oil (6.5%) - Factory Par-Fried',
-    'Spices & Pastes (3.8%) - Flavoring',
-    'Salt & Acid Regulators (1.2%) - 482mg Sodium',
+    "Real Potato (77.0%) - Whole Food",
+    "Maize Starch & Poha (11.5%) - Refined Carbs",
+    "Palmolein Oil (6.5%) - Factory Par-Fried",
+    "Spices & Pastes (3.8%) - Flavoring",
+    "Salt & Acid Regulators (1.2%) - 482mg Sodium",
 ]
 sizes = [77.0, 11.5, 6.5, 3.8, 1.2]
-colors = ['#2E7D32', '#FFB300', '#D50000', '#7CB342', '#6A1B9A']
+colors = ["#2E7D32", "#FFB300", "#D50000", "#7CB342", "#6A1B9A"]
 explode = (0, 0.04, 0.1, 0, 0.15)
 
-fig, ax = plt.subplots(figsize=(10, 5.5), dpi=150)
+fig, ax = plt.subplots(figsize=(10, 5.2), dpi=160)
+fig.patch.set_facecolor("white")
 wedges, _, autotexts = ax.pie(
     sizes,
     explode=explode,
-    autopct=lambda p: f'{p:.1f}%' if p >= 3.5 else '',
+    autopct=lambda p: f"{p:.1f}%" if p >= 3.5 else "",
     startangle=140,
     colors=colors,
     pctdistance=0.75,
-    wedgeprops={'edgecolor': 'white', 'linewidth': 2},
+    wedgeprops={"edgecolor": "white", "linewidth": 2},
 )
 for autotext in autotexts:
-    autotext.set_color('white')
-    autotext.set_weight('bold')
-    autotext.set_fontsize(10)
+    autotext.set_color("white")
+    autotext.set_weight("bold")
+    autotext.set_fontsize(9.5)
 
 ax.legend(
     wedges,
     labels,
-    title='Ingredient Breakdown (Per 100g Frozen)',
+    title="Ingredient Breakdown (Per 100g Frozen)",
     title_fontsize=10,
-    fontsize=9.5,
-    loc='center left',
+    fontsize=9.2,
+    loc="center left",
     bbox_to_anchor=(0.95, 0.5),
     frameon=False,
 )
 
-plt.title('McCain Aloo Tikki: Honest Ingredient Breakdown', fontsize=13, fontweight='bold', loc='left', pad=15)
-plt.figtext(
-    0.02,
+ax.set_title("McCain Aloo Tikki: Honest Ingredient Breakdown", fontsize=13, fontweight="bold", loc="left", pad=12)
+fig.text(
     0.03,
-    'Note: 77% Potato is exact per FSSAI label. Oil (6.5%) & Salt (1.2%) are derived from 6.5g fat & 482mg sodium.',
+    0.02,
+    "Note: 77% Potato is exact per FSSAI label. Oil (6.5%) & Salt (1.2%) are derived from 6.5g fat & 482mg sodium.",
     fontsize=8,
-    color='#555555',
+    color="#555555",
 )
-ax.axis('equal')
-plt.tight_layout()
+ax.axis("equal")
+plt.tight_layout(rect=[0, 0.05, 1, 1])
+plt.savefig("mccain-aloo-tikki.png", dpi=160, bbox_inches="tight", facecolor="white")
 plt.show()
 ```
 
@@ -289,75 +198,80 @@ plt.show()
 - **Amul Pasteurised Butter:** Real 3-ingredient dairy (**80% milk fat**, ~17.8% water/milk solids, **2.1% salt**, natural annatto **INS 160b**). Zero preservatives or vegetable oils.
 - **Delicious Fat Spread:** Made by the same parent dairy (GCMMF) with a *"Cholesterol Free"* label, yet its #1 ingredient is **75% refined palm oil** + **21.5% water**, held together with **10+ additives** (INS 322, 471, 202, 330, synthetic antioxidant **TBHQ / INS 319**, starch, and butter flavoring).
 
+**Output Preview:**
+
+![Amul Butter vs. Delicious Fat Spread Comparison](./amul-vs-delicious.png)
+
 ```python
 import matplotlib.pyplot as plt
 
 amul_labels = [
-    'Milk Fat (80.0%) - Real Dairy Fat',
-    'Water & Milk Solids (17.8%) - Natural Moisture',
-    'Iodised Salt (2.1%) - 836mg Sodium',
-    'Annatto Extract INS 160b (0.1%) - Natural Color',
+    "Milk Fat (80.0%) - Real Dairy Fat",
+    "Water & Milk Solids (17.8%) - Natural Moisture",
+    "Iodised Salt (2.1%) - 836mg Sodium",
+    "Annatto Extract INS 160b (0.1%) - Natural Color",
 ]
 amul_sizes = [80.0, 17.8, 2.1, 0.1]
-amul_colors = ['#2E7D32', '#81C784', '#6A1B9A', '#FBC02D']
+amul_colors = ["#2E7D32", "#81C784", "#6A1B9A", "#FBC02D"]
 
 delicious_labels = [
-    'Refined Palm Oil (75.0%) - Cheap Industrial Fat',
-    'Water (21.5%) - Bulking Filler',
-    'Iodised Salt (1.9%) - 750mg Sodium',
-    'Chemical Additives & Flavor (1.6%)\n[INS 322, 471, 202, 319 TBHQ, Starch]',
+    "Refined Palm Oil (75.0%) - Cheap Industrial Fat",
+    "Water (21.5%) - Bulking Filler",
+    "Iodised Salt (1.9%) - 750mg Sodium",
+    "Chemical Additives & Flavor (1.6%)\n[INS 322, 471, 202, 319 TBHQ, Starch]",
 ]
 delicious_sizes = [75.0, 21.5, 1.9, 1.6]
-delicious_colors = ['#D50000', '#90A4AE', '#6A1B9A', '#FF6F00']
+delicious_colors = ["#D50000", "#90A4AE", "#6A1B9A", "#FF6F00"]
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 6), dpi=150)
-fig.patch.set_facecolor('#FAFAFA')
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 5.8), dpi=160)
+fig.patch.set_facecolor("#FAFAFA")
 
 wedges1, _, autotexts1 = ax1.pie(
     amul_sizes,
     explode=(0, 0, 0.12, 0),
-    autopct=lambda p: f'{p:.0f}%' if p >= 5 else '',
+    autopct=lambda p: f"{p:.0f}%" if p >= 5 else "",
     startangle=140,
     colors=amul_colors,
     pctdistance=0.72,
-    wedgeprops={'edgecolor': 'white', 'linewidth': 2},
+    wedgeprops={"edgecolor": "white", "linewidth": 2},
 )
 for t in autotexts1:
-    t.set_color('white')
-    t.set_weight('bold')
+    t.set_color("white")
+    t.set_weight("bold")
     t.set_fontsize(10)
-ax1.set_title('Amul Butter\n(3 Ingredients - Real Dairy)', fontsize=12, fontweight='bold', color='#1B5E20', pad=10)
-ax1.legend(wedges1, amul_labels, loc='upper center', bbox_to_anchor=(0.5, -0.02), fontsize=8.5, frameon=False)
+ax1.set_title("Amul Butter\n(3 Ingredients - Real Dairy)", fontsize=11.5, fontweight="bold", color="#1B5E20", pad=8)
+ax1.legend(wedges1, amul_labels, loc="upper center", bbox_to_anchor=(0.5, -0.02), fontsize=8.5, frameon=False)
 
 wedges2, _, autotexts2 = ax2.pie(
     delicious_sizes,
     explode=(0.04, 0, 0.12, 0.18),
-    autopct=lambda p: f'{p:.0f}%' if p >= 5 else '',
+    autopct=lambda p: f"{p:.0f}%" if p >= 5 else "",
     startangle=140,
     colors=delicious_colors,
     pctdistance=0.72,
-    wedgeprops={'edgecolor': 'white', 'linewidth': 2},
+    wedgeprops={"edgecolor": "white", "linewidth": 2},
 )
 for t in autotexts2:
-    t.set_color('white')
-    t.set_weight('bold')
+    t.set_color("white")
+    t.set_weight("bold")
     t.set_fontsize(10)
-ax2.set_title("Delicious Fat Spread\n('Cholesterol Free' = 75% Palm Oil)", fontsize=12, fontweight='bold', color='#B71C1C', pad=10)
-ax2.legend(wedges2, delicious_labels, loc='upper center', bbox_to_anchor=(0.5, -0.02), fontsize=8.5, frameon=False)
+ax2.set_title("Delicious Fat Spread\n('Cholesterol Free' = 75% Palm Oil)", fontsize=11.5, fontweight="bold", color="#B71C1C", pad=8)
+ax2.legend(wedges2, delicious_labels, loc="upper center", bbox_to_anchor=(0.5, -0.02), fontsize=8.5, frameon=False)
 
-plt.suptitle("Amul Butter vs. Delicious Fat Spread: What You're ACTUALLY Spreading", fontsize=14, fontweight='bold', y=0.98)
-plt.figtext(
+fig.suptitle("Amul Butter vs. Delicious Fat Spread: What You're ACTUALLY Spreading", fontsize=13.5, fontweight="bold", y=0.97)
+fig.text(
     0.5,
-    0.01,
-    'Note: Both are manufactured by Amul (GCMMF). Delicious swaps dairy fat for refined palm oil, water, and TBHQ (INS 319).',
-    ha='center',
-    fontsize=8.5,
-    fontweight='bold',
-    color='#333333',
+    0.015,
+    "Note: Both are manufactured by Amul (GCMMF). Delicious swaps dairy fat for refined palm oil, water, and TBHQ (INS 319).",
+    ha="center",
+    fontsize=8.3,
+    fontweight="bold",
+    color="#333333",
 )
-ax1.axis('equal')
-ax2.axis('equal')
-plt.tight_layout(rect=[0, 0.14, 1, 0.92])
+ax1.axis("equal")
+ax2.axis("equal")
+plt.tight_layout(rect=[0, 0.16, 1, 0.91])
+plt.savefig("amul-vs-delicious.png", dpi=160, bbox_inches="tight", facecolor="#FAFAFA")
 plt.show()
 ```
 
@@ -370,7 +284,11 @@ All four brands are 100% pure milk fat under FSSAI rules - the real differences 
 | **Amul Pure Ghee** | Cream separation (Pooled) | ~60.0g | ~₹700 | Best value everyday cream ghee |
 | **Gowardhan Ghee** | Cream separation (Cow) | ~64.0g | ~₹780 | Slightly higher saturated fat than Amul |
 | **Patanjali Cow Ghee** | Cream separation (Cow) | ~78.5g | ~₹835 | Highest saturated fat; cream process at a markup |
-| **Priyal A2 Bilona** | Curd-churned (*Bilona*, Kankrej A2) | ~58.0g | ~₹1,250–₹2,160 | Authentic *dahi*-churned process (~25–30L milk per 1L ghee) |
+| **Priyal A2 Bilona** | Curd-churned (*Bilona*, Kankrej A2) | ~58.0g | ~₹1,250-₹2,160 | Authentic *dahi*-churned process (~25-30L milk per 1L ghee) |
+
+**Output Preview:**
+
+![Indian Ghee Showdown Fatty-Acid Split](./ghee-showdown.png)
 
 ```python
 import matplotlib.pyplot as plt
@@ -389,79 +307,86 @@ labels = [
 ]
 colors = ["#D50000", "#2E7D32", "#FFB300", "#455A64"]
 
-fig, axes = plt.subplots(2, 2, figsize=(11, 8), dpi=150)
-fig.patch.set_facecolor('#FAFAFA')
+fig, axes = plt.subplots(2, 2, figsize=(10.5, 7.6), dpi=160)
+fig.patch.set_facecolor("#FAFAFA")
 axes = axes.flatten()
 
 for ax, brand in zip(axes, brands):
     wedges, _, autotexts = ax.pie(
         brand["sizes"],
         explode=(0.03, 0.03, 0.08, 0),
-        autopct=lambda p: f'{p:.0f}%' if p >= 4 else '',
+        autopct=lambda p: f"{p:.0f}%" if p >= 4 else "",
         startangle=140,
         colors=colors,
         pctdistance=0.72,
-        wedgeprops={'edgecolor': 'white', 'linewidth': 2},
+        wedgeprops={"edgecolor": "white", "linewidth": 2},
     )
     for t in autotexts:
-        t.set_color('white')
-        t.set_weight('bold')
-        t.set_fontsize(9.5)
-    ax.set_title(brand["title"], fontsize=11, fontweight='bold', color=brand["color"], pad=8)
-    ax.axis('equal')
+        t.set_color("white")
+        t.set_weight("bold")
+        t.set_fontsize(9.2)
+    ax.set_title(brand["title"], fontsize=10.8, fontweight="bold", color=brand["color"], pad=6)
+    ax.axis("equal")
 
-fig.legend(wedges, labels, loc='lower center', bbox_to_anchor=(0.5, 0.07), ncol=2, fontsize=9, frameon=False)
-plt.suptitle("Gowardhan vs. Amul vs. Patanjali vs. Priyal Bilona: Fatty-Acid Split", fontsize=13.5, fontweight='bold', y=0.97)
-plt.figtext(
+fig.legend(wedges, labels, loc="lower center", bbox_to_anchor=(0.5, 0.055), ncol=2, fontsize=9, frameon=False)
+fig.suptitle("Gowardhan vs. Amul vs. Patanjali vs. Priyal Bilona: Fatty-Acid Split", fontsize=13.2, fontweight="bold", y=0.97)
+fig.text(
     0.5,
     0.015,
-    'All 4 are 100% pure milk fat (no palm oil). Prices and saturated fat % reflect listed Indian retail labels.',
-    ha='center',
-    fontsize=8.5,
-    color='#333333',
+    "All 4 are 100% pure milk fat (no palm oil). Prices and saturated fat % reflect listed Indian retail labels.",
+    ha="center",
+    fontsize=8.3,
+    color="#333333",
 )
 plt.tight_layout(rect=[0, 0.14, 1, 0.93])
+plt.savefig("ghee-showdown.png", dpi=160, bbox_inches="tight", facecolor="#FAFAFA")
 plt.show()
 ```
 
 ## 3. Useful Indian-Context Examples
 
-Practical scripts you can reuse for personal finance, monthly budgeting, and quick GST calculations - no real personal data required.
+Practical scripts you can reuse for personal finance, monthly budgeting, and quick GST calculations. No real personal data required.
 
 ### A. Monthly Budget Breakdown (₹ INR)
+
+**Output Preview:**
+
+![Sample Monthly Budget Breakdown in INR](./monthly-budget-inr.png)
 
 ```python
 import matplotlib.pyplot as plt
 
-categories = ['Rent & Society', 'SIP & Investments', 'Groceries & Food', 'Utilities & Wifi', 'Transport', 'Dining & Misc']
+categories = ["Rent & Society", "SIP & Investments", "Groceries & Food", "Utilities & Wifi", "Transport", "Dining & Misc"]
 amounts = [18000, 15000, 8500, 3200, 2800, 4500]  # Sample Rs. amounts
 
 total = sum(amounts)
 pairs = sorted(zip(categories, amounts), key=lambda x: x[1])
 cats, vals = zip(*pairs)
 
-fig, ax = plt.subplots(figsize=(8.5, 4.5), dpi=150)
-bars = ax.barh(cats, vals, color='#0F5C5C', height=0.58)
+fig, ax = plt.subplots(figsize=(8.5, 4.3), dpi=160)
+fig.patch.set_facecolor("white")
+bars = ax.barh(cats, vals, color="#0F5C5C", height=0.58)
 
 for bar, val in zip(bars, vals):
     pct = (val / total) * 100
     ax.text(
         val + total * 0.01,
         bar.get_y() + bar.get_height() / 2,
-        f'Rs.{val:,.0f} ({pct:.1f}%)',
-        va='center',
-        ha='left',
+        f"Rs.{val:,.0f} ({pct:.1f}%)",
+        va="center",
+        ha="left",
         fontsize=9,
-        fontweight='bold',
-        color='#18181B',
+        fontweight="bold",
+        color="#18181B",
     )
 
-ax.set_xlim(0, max(vals) * 1.32)
-ax.set_title(f'Sample Monthly Budget - Total: Rs.{total:,.0f}', loc='left', fontweight='bold', pad=12)
-ax.spines[['top', 'right', 'bottom', 'left']].set_visible(False)
+ax.set_xlim(0, max(vals) * 1.35)
+ax.set_title(f"Sample Monthly Budget - Total: Rs.{total:,.0f}", loc="left", fontweight="bold", pad=12)
+ax.spines[["top", "right", "bottom", "left"]].set_visible(False)
 ax.xaxis.set_visible(False)
-ax.tick_params(axis='y', length=0, pad=8)
+ax.tick_params(axis="y", length=0, pad=8)
 plt.tight_layout()
+plt.savefig("monthly-budget-inr.png", dpi=160, bbox_inches="tight", facecolor="white")
 plt.show()
 ```
 
@@ -479,6 +404,15 @@ def sip_summary(monthly_inr, annual_return_pct, years):
 for yrs in (5, 10, 15, 20):
     invested, gain, corpus = sip_summary(monthly_inr=10000, annual_return_pct=12, years=yrs)
     print(f"{yrs:>2} yrs | Invested: Rs.{invested:>10,.0f} | Gain: Rs.{gain:>11,.0f} | Total: Rs.{corpus:>11,.0f}")
+```
+
+**Sample Output:**
+
+```text
+ 5 yrs | Invested: Rs.   600,000 | Gain: Rs.    224,864 | Total: Rs.    824,864
+10 yrs | Invested: Rs. 1,200,000 | Gain: Rs.  1,123,391 | Total: Rs.  2,323,391
+15 yrs | Invested: Rs. 1,800,000 | Gain: Rs.  3,245,760 | Total: Rs.  5,045,760
+20 yrs | Invested: Rs. 2,400,000 | Gain: Rs.  7,591,479 | Total: Rs.  9,991,479
 ```
 
 ### C. GST Inclusive / Exclusive Splitter (Pure Python - Zero Libraries)
@@ -505,4 +439,13 @@ def gst_split(amount, rate_pct=18, inclusive=False, interstate=False):
 
 # Example: Rs.11,800 GST-inclusive intra-state invoice at 18%
 gst_split(11800, rate_pct=18, inclusive=True, interstate=False)
+```
+
+**Sample Output:**
+
+```text
+Base Value : Rs.10,000.00
+CGST (9%) : Rs.900.00
+SGST (9%) : Rs.900.00
+Invoice Tot: Rs.11,800.00
 ```
