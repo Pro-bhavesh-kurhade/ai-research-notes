@@ -1,4 +1,4 @@
-# All AI Concepts in One Video — CodeWithHarry
+# All AI Concepts in One Video (CodeWithHarry)
 
 Quick beginner-to-intermediate walkthrough of AI, Machine Learning, Deep Learning, Neural Networks, Transformers, LLMs, RAG, Agents, and MCP.
 

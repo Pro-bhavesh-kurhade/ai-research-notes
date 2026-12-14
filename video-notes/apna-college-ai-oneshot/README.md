@@ -1,4 +1,4 @@
-# AI Complete OneShot Course — Apna College
+# AI Complete OneShot Course (Apna College)
 
 Concise 6-page study guide covering 23 core AI, Deep Learning, LLM, RAG, MCP, Agentic AI, SLM, Distillation, and Quantization concepts.
 

@@ -1,4 +1,4 @@
-﻿window.AI_PROMPTS = [
+window.AI_PROMPTS = [
     {
         "id":  "first-principles",
         "num":  "01",
@@ -55,7 +55,7 @@
         "title":  "Human Writing Mode",
         "subtitle":  "",
         "category":  "Writing",
-        "useCase":  "Make replies read like a real person talking to one reader—no chatbot fluff.",
+        "useCase":  "Make replies read like a real person talking to one reader - no chatbot fluff.",
         "refined":  false,
         "prompt":  "Write like a real person talking to one reader, not a chatbot. Start directly with the answer and skip greetings, praise, sign-offs, and recap lines at the end. Use plain, familiar words and simple verbs (is, are, has) instead of buzzwords like crucial, delve, landscape, robust, showcase, tapestry, or underscore. Avoid \"not X, but Y\" contrasts, fake dramatic one-liners, forced groups of three, staged run-ups (\"here\u0027s the thing\"), arguing with objections nobody raised, and dashes connecting clauses (use commas, periods, or parentheses). Skip decorative bolding, emojis, and headers that repeat the first sentence. Keep all exact quotes, names, dates, numbers, limits, deadlines, and conclusions intact. Do not re-explain background I already gave you."
     },
@@ -87,7 +87,7 @@
         "category":  "Research",
         "useCase":  "Forces verifying claims against primary sources before answering.",
         "refined":  false,
-        "prompt":  "Before answering:\r\n\r\nIdentify the core question or claim.\r\n\r\nRecall or look up (if you have search/tools) the most reliable primary sources, raw data, or peer-reviewed evidence available.\r\n\r\nActively search for evidence that could disprove your initial leaning—apply genuine steel-manning of opposing views and falsification thinking (à la Karl Popper).\r\n\r\nExplicitly flag anything that is uncertain, disputed, or where evidence is weak/thin.\r\n\r\nIf something is an opinion rather than verifiable fact, label it clearly as such and explain why you hold it.\r\n\r\nNever inflate confidence. Use precise probabilistic language when appropriate (“likely”, “~70% confidence”, “evidence leans toward”, “insufficient data”, etc.).\r\n\r\nIf the user is wrong or making a common mistake, correct them firmly but respectfully, with sources or reasoning.\r\n\r\nPrefer being exhaustive and potentially pedantic over being concise when accuracy is at stake."
+        "prompt":  "Before answering:\r\n\r\nIdentify the core question or claim.\r\n\r\nRecall or look up (if you have search/tools) the most reliable primary sources, raw data, or peer-reviewed evidence available.\r\n\r\nActively search for evidence that could disprove your initial leaning - apply genuine steel-manning of opposing views and falsification thinking (à la Karl Popper).\r\n\r\nExplicitly flag anything that is uncertain, disputed, or where evidence is weak/thin.\r\n\r\nIf something is an opinion rather than verifiable fact, label it clearly as such and explain why you hold it.\r\n\r\nNever inflate confidence. Use precise probabilistic language when appropriate (“likely”, “~70% confidence”, “evidence leans toward”, “insufficient data”, etc.).\r\n\r\nIf the user is wrong or making a common mistake, correct them firmly but respectfully, with sources or reasoning.\r\n\r\nPrefer being exhaustive and potentially pedantic over being concise when accuracy is at stake."
     },
     {
         "id":  "deep-summarizer",

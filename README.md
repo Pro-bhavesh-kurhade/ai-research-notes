@@ -19,13 +19,13 @@ A curated, shareable knowledge base for my AI study notes, video breakdowns, res
 
 ## Reusable AI Prompts
 
-- **[Open Prompts Library →](./prompts/README.md)** — 19 copy-paste prompts ordered by everyday usage (*First-Principles Thinking, Anti-Yes-Man, refined 80/20 Rule, Explain Like Dhruv Rathee, Human Writing Mode, ICAI study & research templates*), complete with use cases and a quick how-to guide.
+- **[Open Prompts Library →](./prompts/README.md)**: 19 copy-paste prompts ordered by everyday usage (*First-Principles Thinking, Anti-Yes-Man, refined 80/20 Rule, Explain Like Dhruv Rathee, Human Writing Mode, ICAI study & research templates*), complete with use cases and a quick how-to guide.
 
 ---
 
 ## Python Data & Visualization Guides
 
-- **[Open Python Guide →](./python/README.md)** — Ready-to-run `matplotlib` scripts (diverging bar charts, clean legend pie charts), reusable chart prompts, honest Indian food-label audits, plus INR budget, SIP, and GST helpers.
+- **[Open Python Guide →](./python/README.md)** - Ready-to-run `matplotlib` scripts (diverging bar charts, clean legend pie charts), reusable chart prompts, honest Indian food-label audits, plus INR budget, SIP, and GST helpers.
 
 ---
 
@@ -57,4 +57,4 @@ ai-research-notes/
 
 ## License
 
-Shared under [The Unlicense](./LICENSE) (public domain — free to copy, modify, share, and use for anything). Third-party video sources belong to their respective creators.
+Shared under [The Unlicense](./LICENSE) (public domain: free to copy, modify, share, and use for anything). Third-party video sources belong to their respective creators.

@@ -1,4 +1,4 @@
-﻿# Reusable AI Prompts Library
+# Reusable AI Prompts Library
 
 A curated collection of copy-paste prompts organized by **most frequent everyday use** (highest-leverage thinking prompts first, specialized prompts below).
 
@@ -7,7 +7,7 @@ A curated collection of copy-paste prompts organized by **most frequent everyday
 ## How to Use
 1. **Pick a prompt** from the quick table below based on what you're doing.
 2. **Click Copy** on the code block (GitHub shows a copy icon on the top-right).
-3. **Replace any [BRACKETS]** with your topic, product, or question—everything else works out of the box.
+3. **Replace any [BRACKETS]** with your topic, product, or question - everything else works out of the box.
 4. **Combine prompts** when helpful (e.g., paste your topic with *First-Principles*, then run *Anti-Yes-Man* on the answer).
 
 ---
@@ -40,7 +40,7 @@ A curated collection of copy-paste prompts organized by **most frequent everyday
 ## Everyday Thinking & Learning
 
 ### 1. First-Principles Thinking
-**Use case:** Strip away hype and jargon to understand how something really works—or solve a tough problem from scratch.
+**Use case:** Strip away hype and jargon to understand how something really works - or solve a tough problem from scratch.
 
 **Detailed version:**
 ```text
@@ -87,7 +87,7 @@ Use everyday Indian context and relatable analogies covering what it is, how it 
 ## Writing, Editing & Formatting
 
 ### 5. Human Writing Mode
-**Use case:** Make AI replies read like a real person talking to one reader—direct, clear, no filler or greetings.
+**Use case:** Make AI replies read like a real person talking to one reader - direct, clear, no filler or greetings.
 
 ```text
 Write like a real person talking to one reader, not a chatbot. Start directly with the answer and skip greetings, praise, sign-offs, and recap lines at the end. Use plain, familiar words and simple verbs (is, are, has) instead of buzzwords like crucial, delve, landscape, robust, showcase, tapestry, or underscore. Avoid "not X, but Y" contrasts, fake dramatic one-liners, forced groups of three, staged run-ups ("here's the thing"), arguing with objections nobody raised, and dashes connecting clauses (use commas, periods, or parentheses). Skip decorative bolding, emojis, and headers that repeat the first sentence. Keep all exact quotes, names, dates, numbers, limits, deadlines, and conclusions intact. Do not re-explain background I already gave you.
@@ -117,7 +117,7 @@ Identify the core question or claim.
 
 Recall or look up (if you have search/tools) the most reliable primary sources, raw data, or peer-reviewed evidence available.
 
-Actively search for evidence that could disprove your initial leaning—apply genuine steel-manning of opposing views and falsification thinking (à la Karl Popper).
+Actively search for evidence that could disprove your initial leaning - apply genuine steel-manning of opposing views and falsification thinking (à la Karl Popper).
 
 Explicitly flag anything that is uncertain, disputed, or where evidence is weak/thin.
 

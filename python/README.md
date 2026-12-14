@@ -1,6 +1,6 @@
 # Python Visualization & Everyday Data Guide
 
-Copy-paste `matplotlib` chart scripts, reusable AI prompts, honest Indian food-label audits, and practical INR/GST Python helpers—no setup bloat, just run and adapt.
+Copy-paste `matplotlib` chart scripts, reusable AI prompts, honest Indian food-label audits, and practical INR/GST Python helpers - no setup bloat, just run and adapt.
 
 > **Back to Hub:** [All AI Research Notes](../README.md) · **Live Site:** [pro-bhavesh-kurhade.github.io/ai-research-notes](https://pro-bhavesh-kurhade.github.io/ai-research-notes/)
 
@@ -48,7 +48,7 @@ Generate a clean, publication-grade Python matplotlib horizontal diverging bar c
 Create a clean, standalone HTML/SVG horizontal diverging bar chart with rounded bar corners on a white rounded card. Show labels on the left, a vertical center zero-line, green bars extending right for positive values, and red bars extending left for negative values with bold colored percentage labels beside each bar.
 ```
 
-### Quick Starter (`barh()` — Sample Data)
+### Quick Starter (`barh()` - Sample Data)
 
 Replace `labels` and `values` with your own numbers:
 
@@ -87,7 +87,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Rounded Pill Ends (`FancyBboxPatch`) — 5-Year Global Share Market Performance
+### Rounded Pill Ends (`FancyBboxPatch`) - 5-Year Global Share Market Performance
 
 Cumulative local-currency price returns (Dec 2021 – Dec 2026) across major benchmark indices:
 
@@ -221,25 +221,25 @@ Honest FSSAI label and nutrition breakdowns of everyday Indian packaged foods, p
 - **External legends:** Move long labels out of tiny wedges using `bbox_to_anchor`.
 - **Threshold percentages:** Use `autopct=lambda p: f'{p:.1f}%' if p >= 3.5 else ''` so narrow slices (`1.2%` sodium, `1.6%` additives) never overlap.
 - **Warning color coding:**
-  - `#2E7D32` (Forest Green) — Whole foods / healthier fats
-  - `#FFB300` (Amber) — Refined starches / natural trans fats
-  - `#D50000` (Red) — Palm oil / heavy saturated fat loads
-  - `#6A1B9A` / `#FF6F00` (Purple / Orange) — High sodium & synthetic additives
+  - `#2E7D32` (Forest Green) - Whole foods / healthier fats
+  - `#FFB300` (Amber) - Refined starches / natural trans fats
+  - `#D50000` (Red) - Palm oil / heavy saturated fat loads
+  - `#6A1B9A` / `#FF6F00` (Purple / Orange) - High sodium & synthetic additives
 
 ### Audit 1: McCain Crispons vs. McCain Aloo Tikki
 
-- **McCain Crispons (Onion Rings):** NOVA 4 ultra-processed snack—**39.5% real onion** (+5% dehydrated onion), rest is refined wheat flour (*maida*), maize starch, **refined palm oil**, and flavor enhancers (**INS 627, INS 631**). Packs **263 kcal**, **14.43g fat**, and **479mg sodium** per 100g.
-- **McCain Aloo Tikki (Burger Patty):** Cleaner recipe—**77% real potato**, maize starch, *poha*, and kitchen spices. **Zero maida, zero MSG**, only acidity regulators (**INS 260, INS 330**) from spice pastes. Still par-fried in **palmolein oil** (**164.5 kcal**, **6.5g fat**, **482mg sodium** per 100g).
+- **McCain Crispons (Onion Rings):** NOVA 4 ultra-processed snack - **39.5% real onion** (+5% dehydrated onion), rest is refined wheat flour (*maida*), maize starch, **refined palm oil**, and flavor enhancers (**INS 627, INS 631**). Packs **263 kcal**, **14.43g fat**, and **479mg sodium** per 100g.
+- **McCain Aloo Tikki (Burger Patty):** Cleaner recipe - **77% real potato**, maize starch, *poha*, and kitchen spices. **Zero maida, zero MSG**, only acidity regulators (**INS 260, INS 330**) from spice pastes. Still par-fried in **palmolein oil** (**164.5 kcal**, **6.5g fat**, **482mg sodium** per 100g).
 
 ```python
 import matplotlib.pyplot as plt
 
 labels = [
-    'Real Potato (77.0%) — Whole Food',
-    'Maize Starch & Poha (11.5%) — Refined Carbs',
-    'Palmolein Oil (6.5%) — Factory Par-Fried',
-    'Spices & Pastes (3.8%) — Flavoring',
-    'Salt & Acid Regulators (1.2%) — 482mg Sodium',
+    'Real Potato (77.0%) - Whole Food',
+    'Maize Starch & Poha (11.5%) - Refined Carbs',
+    'Palmolein Oil (6.5%) - Factory Par-Fried',
+    'Spices & Pastes (3.8%) - Flavoring',
+    'Salt & Acid Regulators (1.2%) - 482mg Sodium',
 ]
 sizes = [77.0, 11.5, 6.5, 3.8, 1.2]
 colors = ['#2E7D32', '#FFB300', '#D50000', '#7CB342', '#6A1B9A']
@@ -293,18 +293,18 @@ plt.show()
 import matplotlib.pyplot as plt
 
 amul_labels = [
-    'Milk Fat (80.0%) — Real Dairy Fat',
-    'Water & Milk Solids (17.8%) — Natural Moisture',
-    'Iodised Salt (2.1%) — 836mg Sodium',
-    'Annatto Extract INS 160b (0.1%) — Natural Color',
+    'Milk Fat (80.0%) - Real Dairy Fat',
+    'Water & Milk Solids (17.8%) - Natural Moisture',
+    'Iodised Salt (2.1%) - 836mg Sodium',
+    'Annatto Extract INS 160b (0.1%) - Natural Color',
 ]
 amul_sizes = [80.0, 17.8, 2.1, 0.1]
 amul_colors = ['#2E7D32', '#81C784', '#6A1B9A', '#FBC02D']
 
 delicious_labels = [
-    'Refined Palm Oil (75.0%) — Cheap Industrial Fat',
-    'Water (21.5%) — Bulking Filler',
-    'Iodised Salt (1.9%) — 750mg Sodium',
+    'Refined Palm Oil (75.0%) - Cheap Industrial Fat',
+    'Water (21.5%) - Bulking Filler',
+    'Iodised Salt (1.9%) - 750mg Sodium',
     'Chemical Additives & Flavor (1.6%)\n[INS 322, 471, 202, 319 TBHQ, Starch]',
 ]
 delicious_sizes = [75.0, 21.5, 1.9, 1.6]
@@ -326,7 +326,7 @@ for t in autotexts1:
     t.set_color('white')
     t.set_weight('bold')
     t.set_fontsize(10)
-ax1.set_title('Amul Butter\n(3 Ingredients — Real Dairy)', fontsize=12, fontweight='bold', color='#1B5E20', pad=10)
+ax1.set_title('Amul Butter\n(3 Ingredients - Real Dairy)', fontsize=12, fontweight='bold', color='#1B5E20', pad=10)
 ax1.legend(wedges1, amul_labels, loc='upper center', bbox_to_anchor=(0.5, -0.02), fontsize=8.5, frameon=False)
 
 wedges2, _, autotexts2 = ax2.pie(
@@ -363,7 +363,7 @@ plt.show()
 
 ### Audit 3: Indian Ghee Showdown (100% Pure Milk Fat)
 
-All four brands are 100% pure milk fat under FSSAI rules—the real differences are **processing method (Cream vs. Bilona)**, **saturated fat density**, and **price per liter**.
+All four brands are 100% pure milk fat under FSSAI rules - the real differences are **processing method (Cream vs. Bilona)**, **saturated fat density**, and **price per liter**.
 
 | Brand | Method & Source | Saturated Fat (per 100g) | Approx. Price/L | Honest Takeaway |
 |---|---|---:|---:|---|
@@ -382,7 +382,7 @@ brands = [
     {"title": "Priyal A2 Bilona Ghee\n(Curd-Churned | ~Rs.2,160/L)", "color": "#1565C0", "sizes": [58.0, 38.7, 3.0, 0.3]},
 ]
 labels = [
-    "Saturated Fat (Dense/Heavy — Limit Excess)",
+    "Saturated Fat (Dense/Heavy - Limit Excess)",
     "Unsaturated Fat: MUFA & PUFA (Better Fats)",
     "Natural Dairy Trans Fat (CLA/Vaccenic Acid)",
     "Moisture & Fat-Soluble Vitamins (A, D, E, K)",
@@ -426,7 +426,7 @@ plt.show()
 
 ## 3. Useful Indian-Context Examples
 
-Practical scripts you can reuse for personal finance, monthly budgeting, and quick GST calculations—no real personal data required.
+Practical scripts you can reuse for personal finance, monthly budgeting, and quick GST calculations - no real personal data required.
 
 ### A. Monthly Budget Breakdown (₹ INR)
 
@@ -457,7 +457,7 @@ for bar, val in zip(bars, vals):
     )
 
 ax.set_xlim(0, max(vals) * 1.32)
-ax.set_title(f'Sample Monthly Budget — Total: Rs.{total:,.0f}', loc='left', fontweight='bold', pad=12)
+ax.set_title(f'Sample Monthly Budget - Total: Rs.{total:,.0f}', loc='left', fontweight='bold', pad=12)
 ax.spines[['top', 'right', 'bottom', 'left']].set_visible(False)
 ax.xaxis.set_visible(False)
 ax.tick_params(axis='y', length=0, pad=8)
@@ -465,7 +465,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### B. SIP Corpus Calculator (Pure Python — Zero Libraries)
+### B. SIP Corpus Calculator (Pure Python - Zero Libraries)
 
 ```python
 def sip_summary(monthly_inr, annual_return_pct, years):
@@ -481,7 +481,7 @@ for yrs in (5, 10, 15, 20):
     print(f"{yrs:>2} yrs | Invested: Rs.{invested:>10,.0f} | Gain: Rs.{gain:>11,.0f} | Total: Rs.{corpus:>11,.0f}")
 ```
 
-### C. GST Inclusive / Exclusive Splitter (Pure Python — Zero Libraries)
+### C. GST Inclusive / Exclusive Splitter (Pure Python - Zero Libraries)
 
 ```python
 def gst_split(amount, rate_pct=18, inclusive=False, interstate=False):
