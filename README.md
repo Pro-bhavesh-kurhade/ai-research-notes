@@ -23,11 +23,19 @@ A curated, shareable knowledge base for my AI study notes, video breakdowns, res
 
 ---
 
+## Python Data & Visualization Guides
+
+- **[Open Python Guide →](./python/README.md)** — Ready-to-run `matplotlib` scripts (diverging bar charts, clean legend pie charts), reusable chart prompts, honest Indian food-label audits, plus INR budget, SIP, and GST helpers.
+
+---
+
 ## Repository Structure
 
 ```text
 ai-research-notes/
 ├── prompts/                # Reusable AI prompts ordered by everyday usage
+│   └── README.md
+├── python/                 # Matplotlib chart guides, food audits & INR/GST helpers
 │   └── README.md
 ├── video-notes/            # Structured notes & PDFs from AI videos/courses
 │   ├── codewithharry-all-ai-concepts/
@@ -43,7 +51,7 @@ ai-research-notes/
 ## How to Share or Add New Notes
 - **Share everything:** Share `https://github.com/Pro-bhavesh-kurhade/ai-research-notes`
 - **Share one topic:** Open that folder (e.g., `video-notes/apna-college-ai-oneshot/`) and copy its URL or PDF link.
-- **Add a new entry:** Create a new subfolder inside `video-notes/`, `research/`, or `tools-and-workflows/` with a `README.md` (and optional PDF/assets), then add one row to the index table above. For new prompts, append them to `prompts/README.md`.
+- **Add a new entry:** Create a new subfolder inside `video-notes/`, `research/`, or `tools-and-workflows/` with a `README.md` (and optional PDF/assets), then add one row to the index table above. For new prompts, append them to `prompts/README.md`; for Python guides, append them to `python/README.md`.
 
 ---
 
