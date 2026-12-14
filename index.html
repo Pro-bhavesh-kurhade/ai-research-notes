@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Research &amp; Study Notes — Bhavesh Kurhade</title>
+  <meta name="description" content="A curated, public-domain hub of AI video study notes, downloadable PDFs, and 19 copy-paste AI prompts organized by everyday usage." />
+  <meta property="og:title" content="AI Research & Study Notes" />
+  <meta property="og:description" content="AI video study notes, downloadable PDFs, and 19 copy-paste AI prompts organized by everyday usage." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pro-bhavesh-kurhade.github.io/ai-research-notes/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5C5C'/%3E%3Cpath d='M9 10.5h14M9 16h10M9 21.5h7' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='22.5' cy='21' r='2.5' fill='%2399F6E4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('arn-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="AI Research Notes Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 7h14M5 12h10M5 17h6" />
+            <circle cx="18" cy="17" r="2" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="brand-text">AI Research Notes</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#notes">Study Notes</a>
+        <a href="#prompts">Prompts</a>
+        <a href="#library">Folders</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="shareBtn" type="button" aria-label="Copy link to this page" title="Copy link">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes" target="_blank" rel="noopener noreferrer" aria-label="View repository on GitHub" title="GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <h1>AI Research Notes &amp; Prompt Library</h1>
+        <p class="hero-lead">
+          Public-domain study PDFs, linked video lectures, and 19 copy-paste prompts ordered by everyday usefulness—free to use, copy, and share.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#prompts">
+            Browse 19 Prompts
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a class="btn btn-secondary" href="#notes">Download Study PDFs</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="notes" aria-labelledby="notes-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="notes-heading">Video Study Notes</h2>
+            <p class="section-sub">Concise PDF references paired directly with their source lectures.</p>
+          </div>
+          <span class="meta-count">2 guides</span>
+        </div>
+
+        <div class="notes-list">
+          <article class="note-row">
+            <div class="note-main">
+              <div class="note-meta">
+                <span class="note-source">CodeWithHarry</span>
+                <span class="dot" aria-hidden="true">·</span>
+                <span>PDF · 123 KB</span>
+              </div>
+              <h3>All AI Concepts in One Video</h3>
+              <p>Beginner-to-intermediate walkthrough covering AI, ML, Deep Learning, Neural Networks, Transformers, LLMs, RAG, Agents, and MCP.</p>
+            </div>
+            <div class="note-actions">
+              <a class="btn btn-primary btn-sm" href="./video-notes/codewithharry-all-ai-concepts/AI_Concepts_Study_Notes.pdf" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3" />
+                </svg>
+                Open PDF
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=CLn76c8ESq4" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+                YouTube
+              </a>
+            </div>
+          </article>
+
+          <article class="note-row">
+            <div class="note-main">
+              <div class="note-meta">
+                <span class="note-source">Apna College</span>
+                <span class="dot" aria-hidden="true">·</span>
+                <span>PDF · 6 pages · 176 KB</span>
+              </div>
+              <h3>AI Complete OneShot Course</h3>
+              <p>Structured reference covering 23 core AI, Deep Learning, LLM, RAG, MCP, Agentic AI, SLM, Distillation, and Quantization concepts.</p>
+            </div>
+            <div class="note-actions">
+              <a class="btn btn-primary btn-sm" href="./video-notes/apna-college-ai-oneshot/Apna_College_AI_OneShot_Study_Notes-v2.pdf" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3" />
+                </svg>
+                Open PDF
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=bZxAKA69xqg" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+                YouTube
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prompts" aria-labelledby="prompts-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="prompts-heading">Reusable AI Prompts</h2>
+            <p class="section-sub">Ordered from highest-leverage everyday thinking prompts to specialized templates. Replace text inside <code>[BRACKETS]</code> before sending.</p>
+          </div>
+          <span class="meta-count" id="promptCount">19 prompts</span>
+        </div>
+
+        <div class="controls" role="region" aria-label="Filter and search prompts">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input id="searchInput" type="search" placeholder="Search prompts by title, use case, or keyword..." autocomplete="off" aria-label="Search prompts" />
+            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
+          </div>
+
+          <div class="chips" id="categoryChips" role="tablist" aria-label="Prompt categories"></div>
+        </div>
+
+        <div class="prompts-list" id="promptsList" aria-live="polite"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title">No prompts match that filter</p>
+          <p class="empty-sub">Try clearing the search query or switching back to all categories.</p>
+          <button class="btn btn-secondary btn-sm" id="resetFiltersBtn" type="button">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="library" aria-labelledby="library-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="library-heading">Repository Folders</h2>
+            <p class="section-sub">Browse or link directly to any section on GitHub.</p>
+          </div>
+        </div>
+
+        <div class="folders-list">
+          <a class="folder-row" href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes/tree/main/prompts" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </svg>
+            <div class="folder-body">
+              <span class="folder-name">prompts/</span>
+              <span class="folder-desc">Markdown version of all 19 prompts with quick-jump table</span>
+            </div>
+            <svg class="folder-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </a>
+
+          <a class="folder-row" href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes/tree/main/video-notes" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </svg>
+            <div class="folder-body">
+              <span class="folder-name">video-notes/</span>
+              <span class="folder-desc">Course PDFs and short intros linked to source YouTube lectures</span>
+            </div>
+            <svg class="folder-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </a>
+
+          <a class="folder-row" href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes/tree/main/research" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </svg>
+            <div class="folder-body">
+              <span class="folder-name">research/</span>
+              <span class="folder-desc">Template space for AI papers, articles, and experiment summaries</span>
+            </div>
+            <svg class="folder-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </a>
+
+          <a class="folder-row" href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes/tree/main/tools-and-workflows" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </svg>
+            <div class="folder-body">
+              <span class="folder-name">tools-and-workflows/</span>
+              <span class="folder-desc">Template space for AI tools, scripts, and automation workflows</span>
+            </div>
+            <svg class="folder-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <p class="footer-title">Curated by Bhavesh Kurhade</p>
+        <p class="footer-meta">
+          Released under <a href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">The Unlicense</a> (Public Domain). Third-party video lectures belong to their respective creators.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://pro-bhavesh-kurhade.github.io/Pro-bhavesh-kurhade/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <button class="link-btn" id="footerShareBtn" type="button">Copy page link</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./assets/prompts-data.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

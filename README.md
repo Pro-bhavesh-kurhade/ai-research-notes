@@ -1,5 +1,7 @@
 # AI Research & Study Notes
 
+**Live Website:** **https://pro-bhavesh-kurhade.github.io/ai-research-notes/**
+
 A curated, shareable knowledge base for my AI study notes, video breakdowns, research findings, PDFs, and practical AI workflows.
 
 > Feel free to browse, download PDFs, or share any individual folder directly.
