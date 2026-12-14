@@ -664,6 +664,90 @@ a:focus:not(:focus-visible) {
   color: var(--text-secondary);
 }
 
+/* Python Charts & Helpers */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 160ms ease;
+}
+
+.chart-card:hover {
+  border-color: var(--border-strong);
+}
+
+.chart-card-wide {
+  grid-column: span 2;
+}
+
+.chart-frame {
+  display: block;
+  background: #ffffff;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chart-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+
+.chart-meta {
+  padding: 14px 16px 16px;
+}
+
+.chart-meta h3 {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.chart-meta p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.py-helpers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.py-helper-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.py-helper-card h3 {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.py-helper-card .prompt-code {
+  margin-top: 12px;
+  font-size: 12px;
+}
+
 /* Repository Folders */
 .folders-list {
   display: grid;
@@ -829,6 +913,15 @@ a:focus:not(:focus-visible) {
   .prompt-actions {
     width: 100%;
     justify-content: flex-start;
+  }
+
+  .chart-grid,
+  .py-helpers {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card-wide {
+    grid-column: span 1;
   }
 
   .folders-list {

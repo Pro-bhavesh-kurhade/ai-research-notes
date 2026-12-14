@@ -43,6 +43,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="#notes">Study Notes</a>
         <a href="#prompts">Prompts</a>
+        <a href="#python">Python</a>
         <a href="#library">Folders</a>
       </nav>
 
@@ -187,6 +188,89 @@
           <p class="empty-title">No prompts match that filter</p>
           <p class="empty-sub">Try clearing the search query or switching back to all categories.</p>
           <button class="btn btn-secondary btn-sm" id="resetFiltersBtn" type="button">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="python" aria-labelledby="python-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="python-heading">Python Charts &amp; Data Guides</h2>
+            <p class="section-sub">Generated <code>matplotlib</code> outputs saved in <code>python/</code>, plus zero-dependency INR and GST helpers.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes/blob/main/python/README.md" target="_blank" rel="noopener noreferrer">View all scripts</a>
+        </div>
+
+        <div class="chart-grid">
+          <article class="chart-card chart-card-wide">
+            <a class="chart-frame" href="./assets/python/diverging-market-returns.png" target="_blank" rel="noopener">
+              <img src="./assets/python/diverging-market-returns.png" alt="5-Year Share Market Performance horizontal diverging bar chart" loading="lazy" />
+            </a>
+            <div class="chart-meta">
+              <h3>5-Year Share Market Returns</h3>
+              <p>Horizontal diverging bar chart comparing NIFTY 50 against global benchmark indices (Dec 2021 - Dec 2026).</p>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <a class="chart-frame" href="./assets/python/amul-vs-delicious.png" target="_blank" rel="noopener">
+              <img src="./assets/python/amul-vs-delicious.png" alt="Amul Butter vs Delicious Fat Spread comparison pie charts" loading="lazy" />
+            </a>
+            <div class="chart-meta">
+              <h3>Amul Butter vs. Delicious Spread</h3>
+              <p>Side-by-side FSSAI ingredient breakdown: 80% milk fat vs. 75% refined palm oil.</p>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <a class="chart-frame" href="./assets/python/mccain-aloo-tikki.png" target="_blank" rel="noopener">
+              <img src="./assets/python/mccain-aloo-tikki.png" alt="McCain Aloo Tikki ingredient breakdown pie chart" loading="lazy" />
+            </a>
+            <div class="chart-meta">
+              <h3>McCain Aloo Tikki Audit</h3>
+              <p>Honest per-100g breakdown with external legend and threshold percentage labels.</p>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <a class="chart-frame" href="./assets/python/ghee-showdown.png" target="_blank" rel="noopener">
+              <img src="./assets/python/ghee-showdown.png" alt="Indian ghee showdown 2x2 fatty-acid split charts" loading="lazy" />
+            </a>
+            <div class="chart-meta">
+              <h3>4-Brand Indian Ghee Showdown</h3>
+              <p>Fatty-acid split across Amul, Gowardhan, Patanjali, and Priyal A2 Bilona ghee.</p>
+            </div>
+          </article>
+
+          <article class="chart-card">
+            <a class="chart-frame" href="./assets/python/monthly-budget-inr.png" target="_blank" rel="noopener">
+              <img src="./assets/python/monthly-budget-inr.png" alt="Sample monthly budget breakdown bar chart in INR" loading="lazy" />
+            </a>
+            <div class="chart-meta">
+              <h3>Monthly Budget Breakdown (INR)</h3>
+              <p>Clean horizontal bar chart template with direct rupee and percentage labels.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="py-helpers">
+          <div class="py-helper-card">
+            <h3>SIP Corpus Calculator Output</h3>
+            <p class="prompt-use">Rs.10,000/month at 12% p.a. (pure Python, zero libraries).</p>
+            <pre class="prompt-code"> 5 yrs | Invested: Rs.   600,000 | Gain: Rs.    224,864 | Total: Rs.    824,864
+10 yrs | Invested: Rs. 1,200,000 | Gain: Rs.  1,123,391 | Total: Rs.  2,323,391
+15 yrs | Invested: Rs. 1,800,000 | Gain: Rs.  3,245,760 | Total: Rs.  5,045,760
+20 yrs | Invested: Rs. 2,400,000 | Gain: Rs.  7,591,479 | Total: Rs.  9,991,479</pre>
+          </div>
+          <div class="py-helper-card">
+            <h3>GST Inclusive / Exclusive Splitter</h3>
+            <p class="prompt-use">Rs.11,800 intra-state invoice at 18% GST (pure Python).</p>
+            <pre class="prompt-code">Base Value : Rs.10,000.00
+CGST (9%)  : Rs.900.00
+SGST (9%)  : Rs.900.00
+Invoice Tot: Rs.11,800.00</pre>
+          </div>
         </div>
       </div>
     </section>
