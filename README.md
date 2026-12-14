@@ -24,7 +24,7 @@ ai-research-notes/
 │   └── apna-college-ai-oneshot/
 ├── research/               # Notes from AI papers, articles & experiments
 ├── tools-and-workflows/    # AI tools, prompts & automation workflows
-├── LICENSE                 # Apache License 2.0
+├── LICENSE                 # The Unlicense (Public Domain)
 └── README.md               # Master index (this page)
 ```
 
@@ -39,4 +39,4 @@ ai-research-notes/
 
 ## License
 
-Shared under the [Apache License 2.0](./LICENSE). Third-party video sources belong to their respective creators.
+Shared under [The Unlicense](./LICENSE) (public domain — free to copy, modify, share, and use for anything). Third-party video sources belong to their respective creators.
