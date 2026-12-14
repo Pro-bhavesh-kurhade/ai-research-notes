@@ -10,8 +10,8 @@ A curated, shareable knowledge base for my AI study notes, video breakdowns, res
 
 | # | Topic | Creator / Source | Notes | PDF | Video |
 |---|---|---|---|---|---|
-| 1 | **All AI Concepts in One Video** *(Zero to Transformers & LLMs)* | CodeWithHarry | [Read Notes](./video-notes/codewithharry-all-ai-concepts/README.md) | [Download PDF](./video-notes/codewithharry-all-ai-concepts/AI_Concepts_Study_Notes.pdf) | [Watch on YouTube](https://www.youtube.com/watch?v=CLn76c8ESq4) |
-| 2 | **AI Complete OneShot Course** *(23 Core AI, LLM & Agentic Concepts)* | Apna College | [Read Overview](./video-notes/apna-college-ai-oneshot/README.md) | [Download PDF](./video-notes/apna-college-ai-oneshot/Apna_College_AI_OneShot_Study_Notes-v2.pdf) | [Watch on YouTube](https://www.youtube.com/watch?v=bZxAKA69xqg) |
+| 1 | **All AI Concepts in One Video** *(Zero to Transformers & LLMs)* | CodeWithHarry | [Quick Intro](./video-notes/codewithharry-all-ai-concepts/README.md) | [Download PDF](./video-notes/codewithharry-all-ai-concepts/AI_Concepts_Study_Notes.pdf) | [Watch on YouTube](https://www.youtube.com/watch?v=CLn76c8ESq4) |
+| 2 | **AI Complete OneShot Course** *(23 Core AI, LLM & Agentic Concepts)* | Apna College | [Quick Intro](./video-notes/apna-college-ai-oneshot/README.md) | [Download PDF](./video-notes/apna-college-ai-oneshot/Apna_College_AI_OneShot_Study_Notes-v2.pdf) | [Watch on YouTube](https://www.youtube.com/watch?v=bZxAKA69xqg) |
 
 ---
 
