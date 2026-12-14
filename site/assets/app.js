@@ -271,6 +271,158 @@
   shareBtn.addEventListener('click', sharePage);
   footerShareBtn.addEventListener('click', sharePage);
 
+  function makeCopyButton(text, label, toastMsg) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-secondary btn-sm';
+    btn.innerHTML = ICON_COPY + '<span>' + label + '</span>';
+    btn.addEventListener('click', function () {
+      copyText(text, function () {
+        btn.classList.add('is-copied');
+        btn.innerHTML = ICON_CHECK + '<span>Copied</span>';
+        showToast(toastMsg);
+        setTimeout(function () {
+          btn.classList.remove('is-copied');
+          btn.innerHTML = ICON_COPY + '<span>' + label + '</span>';
+        }, 1800);
+      });
+    });
+    return btn;
+  }
+
+  function renderPythonGuide() {
+    var guide = window.PYTHON_GUIDE;
+    var setupEl = document.getElementById('pythonSetup');
+    var gridEl = document.getElementById('pythonGrid');
+    if (!guide || !setupEl || !gridEl) return;
+
+    // Quick Setup + Reusable Diverging Chart Prompt
+    setupEl.innerHTML = '';
+    var setupBar = document.createElement('div');
+    setupBar.className = 'py-setup-grid';
+
+    var installCard = document.createElement('div');
+    installCard.className = 'py-setup-card';
+    var installHead = document.createElement('div');
+    installHead.className = 'py-setup-head';
+    var installTitle = document.createElement('h3');
+    installTitle.textContent = 'Quick Setup';
+    installHead.appendChild(installTitle);
+    installHead.appendChild(makeCopyButton(guide.setupCmd, 'Copy', 'Copied install command'));
+    var installPre = document.createElement('pre');
+    installPre.className = 'prompt-code';
+    installPre.textContent = guide.setupCmd + '\n# Export high-res PNG:\n' + guide.saveHint;
+    installCard.appendChild(installHead);
+    installCard.appendChild(installPre);
+
+    var promptCard = document.createElement('div');
+    promptCard.className = 'py-setup-card';
+    var promptHead = document.createElement('div');
+    promptHead.className = 'py-setup-head';
+    var promptTitle = document.createElement('h3');
+    promptTitle.textContent = 'Diverging Chart Prompt';
+    promptHead.appendChild(promptTitle);
+    promptHead.appendChild(makeCopyButton(guide.divergingPrompt, 'Copy prompt', 'Copied chart prompt'));
+    var promptPre = document.createElement('pre');
+    promptPre.className = 'prompt-code';
+    promptPre.textContent = guide.divergingPrompt;
+    promptCard.appendChild(promptHead);
+    promptCard.appendChild(promptPre);
+
+    setupBar.appendChild(installCard);
+    setupBar.appendChild(promptCard);
+    setupEl.appendChild(setupBar);
+
+    // Chart & Helper cards
+    gridEl.innerHTML = '';
+    guide.items.forEach(function (item) {
+      var card = document.createElement('article');
+      card.className = 'chart-card' + (item.wide ? ' chart-card-wide' : '');
+      card.id = 'py-' + item.id;
+
+      if (item.img) {
+        var link = document.createElement('a');
+        link.className = 'chart-frame';
+        link.href = item.img;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        var img = document.createElement('img');
+        img.src = item.img;
+        img.alt = item.alt;
+        img.loading = 'lazy';
+        link.appendChild(img);
+        card.appendChild(link);
+      }
+
+      var meta = document.createElement('div');
+      meta.className = 'chart-meta';
+
+      var topRow = document.createElement('div');
+      topRow.className = 'chart-top-row';
+      var titleWrap = document.createElement('div');
+      var h3 = document.createElement('h3');
+      h3.textContent = item.title;
+      var badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = item.tag;
+      titleWrap.className = 'prompt-heading-row';
+      titleWrap.appendChild(h3);
+      titleWrap.appendChild(badge);
+      topRow.appendChild(titleWrap);
+      meta.appendChild(topRow);
+
+      var p = document.createElement('p');
+      p.textContent = item.summary;
+      meta.appendChild(p);
+
+      if (item.output) {
+        var outLabel = document.createElement('div');
+        outLabel.className = 'py-sublabel';
+        outLabel.textContent = 'Sample Output';
+        var outPre = document.createElement('pre');
+        outPre.className = 'prompt-code py-output';
+        outPre.textContent = item.output;
+        meta.appendChild(outLabel);
+        meta.appendChild(outPre);
+      }
+
+      var actionBar = document.createElement('div');
+      actionBar.className = 'py-card-actions';
+      var toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'expand-btn';
+      toggleBtn.style.marginTop = '0';
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.textContent = 'View Python script';
+
+      var copyBtn = makeCopyButton(item.code, 'Copy code', 'Copied "' + item.title + '" script');
+
+      actionBar.appendChild(toggleBtn);
+      actionBar.appendChild(copyBtn);
+      meta.appendChild(actionBar);
+
+      var codeWrap = document.createElement('div');
+      codeWrap.className = 'py-code-drawer';
+      codeWrap.hidden = true;
+      var codePre = document.createElement('pre');
+      codePre.className = 'prompt-code';
+      codePre.textContent = item.code;
+      codeWrap.appendChild(codePre);
+      meta.appendChild(codeWrap);
+
+      toggleBtn.addEventListener('click', function () {
+        var open = codeWrap.hidden;
+        codeWrap.hidden = !open;
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggleBtn.textContent = open ? 'Hide Python script' : 'View Python script';
+      });
+
+      card.appendChild(meta);
+      gridEl.appendChild(card);
+    });
+  }
+
   renderChips();
   renderPrompts();
+  renderPythonGuide();
 })();

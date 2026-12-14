@@ -665,6 +665,71 @@ a:focus:not(:focus-visible) {
 }
 
 /* Python Charts & Helpers */
+.py-setup-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.py-setup-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.py-setup-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.py-setup-head h3 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.py-setup-card .prompt-code {
+  font-size: 12px;
+}
+
+.py-sublabel {
+  margin-top: 12px;
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.py-output {
+  font-size: 12px;
+}
+
+.py-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.py-code-drawer {
+  margin-top: 12px;
+}
+
+.py-code-drawer .prompt-code {
+  font-size: 12px;
+  max-height: 380px;
+  overflow: auto;
+}
+
 .chart-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -915,6 +980,7 @@ a:focus:not(:focus-visible) {
     justify-content: flex-start;
   }
 
+  .py-setup-grid,
   .chart-grid,
   .py-helpers {
     grid-template-columns: 1fr;
