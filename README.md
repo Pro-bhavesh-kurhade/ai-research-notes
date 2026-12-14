@@ -1,4 +1,4 @@
-# All AI Concepts in One Video (Zero to Transformers & LLMs) — Study Notes
+# All AI Concepts in One Video (Zero to Transformers & LLMs) - Study Notes
 
 > **Source Video:** *All AI Concepts in One Video (Animated) | Zero to Transformers & LLMs* by **CodeWithHarry**
 >
