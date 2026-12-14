@@ -40,8 +40,6 @@ ai-research-notes/
 ├── video-notes/            # Structured notes & PDFs from AI videos/courses
 │   ├── codewithharry-all-ai-concepts/
 │   └── apna-college-ai-oneshot/
-├── research/               # Notes from AI papers, articles & experiments
-├── tools-and-workflows/    # AI tools, prompts & automation workflows
 ├── LICENSE                 # The Unlicense (Public Domain)
 └── README.md               # Master index (this page)
 ```
@@ -51,7 +49,7 @@ ai-research-notes/
 ## How to Share or Add New Notes
 - **Share everything:** Share `https://github.com/Pro-bhavesh-kurhade/ai-research-notes`
 - **Share one topic:** Open that folder (e.g., `video-notes/apna-college-ai-oneshot/`) and copy its URL or PDF link.
-- **Add a new entry:** Create a new subfolder inside `video-notes/`, `research/`, or `tools-and-workflows/` with a `README.md` (and optional PDF/assets), then add one row to the index table above. For new prompts, append them to `prompts/README.md`; for Python guides, append them to `python/README.md`.
+- **Add a new entry:** Add a subfolder in `video-notes/` (or create a new top-level folder once you have real content) with a `README.md` and optional PDFs/assets, then link it from this page. For new prompts, append them to `prompts/README.md`; for Python guides, append them to `python/README.md`.
 
 ---
 
