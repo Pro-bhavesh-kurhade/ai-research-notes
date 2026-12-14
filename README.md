@@ -40,7 +40,10 @@ ai-research-notes/
 ├── video-notes/            # Structured notes & PDFs from AI videos/courses
 │   ├── codewithharry-all-ai-concepts/
 │   └── apna-college-ai-oneshot/
-├── LICENSE                 # The Unlicense (Public Domain)
+├── site/                   # Static website (GitHub Pages & Vercel ready)
+│   ├── index.html
+│   ├── assets/
+│   └── LICENSE             # The Unlicense (Public Domain)
 └── README.md               # Master index (this page)
 ```
 
@@ -55,4 +58,4 @@ ai-research-notes/
 
 ## License
 
-Shared under [The Unlicense](./LICENSE) (public domain: free to copy, modify, share, and use for anything). Third-party video sources belong to their respective creators.
+Shared under [The Unlicense](./site/LICENSE) (public domain: free to copy, modify, share, and use for anything). Third-party video sources belong to their respective creators.
