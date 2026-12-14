@@ -73,6 +73,11 @@ body {
   outline-offset: 2px;
 }
 
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -200,8 +205,7 @@ body {
 }
 
 .hero-inner {
-  max-width: 72ch;
-  margin-left: 0;
+  /* Inherits .container centered alignment (max-width: 980px; margin: 0 auto) */
 }
 
 .hero h1 {
@@ -211,6 +215,7 @@ body {
   line-height: 1.12;
   letter-spacing: -0.03em;
   text-wrap: balance;
+  max-width: 24ch;
 }
 
 .hero-lead {
@@ -612,10 +617,10 @@ body {
 }
 
 .prompt-body.is-collapsed .prompt-code {
-  max-height: 146px;
+  max-height: 156px;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 48%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 48%, transparent 100%);
 }
 
 .expand-btn {
