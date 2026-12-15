@@ -19,7 +19,7 @@ A curated, shareable knowledge base for my AI study notes, video breakdowns, res
 
 ## Reusable AI Prompts
 
-- **[Open Prompts Library →](./prompts/README.md)**: 19 copy-paste prompts ordered by everyday usage (*First-Principles Thinking, Anti-Yes-Man, refined 80/20 Rule, Explain Like Dhruv Rathee, Human Writing Mode, ICAI study & research templates*), complete with use cases and a quick how-to guide.
+- **[Open Prompts Library →](./prompts/README.md)**: 20 copy-paste prompts ordered by everyday usage (*First-Principles Thinking, Anti-Yes-Man, refined 80/20 Rule, Explain Like Dhruv Rathee, Human Writing Mode, ICAI study & research templates*), complete with use cases and a quick how-to guide.
 
 ---
 

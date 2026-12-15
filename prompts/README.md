@@ -25,6 +25,7 @@ A curated collection of copy-paste prompts organized by **most frequent everyday
 | **7** | [Grammar & Clarity Rewrite](#7-grammar--clarity-rewrite) | Quick polish for emails, notes & drafts |
 | **8** | [Primary-Source Fact Check](#8-primary-source-fact-check) | Verifying claims against primary sources |
 | **9** | [Deep Content Summarizer](#9-deep-content-summarizer) | Thorough summaries of long docs/transcripts |
+| **19** | [AI Agent Knowledge-Base Extractor](#19-ai-agent-knowledge-base-extractor) | Convert content into a clean `.md` knowledge base for AI agents |
 | **10** | [Notion Markdown Formatter](#10-notion-markdown-formatter) | Clean toggles, callouts & tables for Notion |
 | **11** | [Infographic Generator](#11-infographic-generator) | Clutter-free visual infographics |
 | **12** | [Weighted Budget Comparison](#12-weighted-budget-comparison) | Comparing Product A / B / C on a budget |
@@ -314,6 +315,14 @@ Identify the big picture
 10–15 point complete summary
         ↓
 I understand the original without reading it fully
+```
+
+### 19. AI Agent Knowledge-Base Extractor
+**Use case:** Turn any video, article, or transcript into a clean, filler-free `.md` knowledge base for an AI agent, complete with a compact system instruction and 5 deep research questions.
+
+```text
+Extract all core concepts, technical workflows, tools, parameters, and limitations from this content into a clean, structured .md knowledge base file for an AI agent (strip out sponsors and filler).
+End the file with a compact agent system instruction and 5 deep research questions or experiments to explore edge cases and practical applications.
 ```
 
 ### 10. Notion Markdown Formatter
