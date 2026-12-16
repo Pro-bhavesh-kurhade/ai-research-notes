@@ -229,29 +229,34 @@
     });
   }
 
-  searchInput.addEventListener('input', function () {
-    state.query = searchInput.value;
-    renderPrompts();
-  });
+  function initPrompts() {
+    searchInput.addEventListener('input', function () {
+      state.query = searchInput.value;
+      renderPrompts();
+    });
 
-  resetFiltersBtn.addEventListener('click', function () {
-    state.category = 'All';
-    state.query = '';
-    searchInput.value = '';
+    resetFiltersBtn.addEventListener('click', function () {
+      state.category = 'All';
+      state.query = '';
+      searchInput.value = '';
+      renderChips();
+      renderPrompts();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        searchInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === searchInput && searchInput.value) {
+        searchInput.value = '';
+        state.query = '';
+        renderPrompts();
+      }
+    });
+
     renderChips();
     renderPrompts();
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && document.activeElement !== searchInput && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
-      e.preventDefault();
-      searchInput.focus();
-    } else if (e.key === 'Escape' && document.activeElement === searchInput && searchInput.value) {
-      searchInput.value = '';
-      state.query = '';
-      renderPrompts();
-    }
-  });
+  }
 
   themeBtn.addEventListener('click', function () {
     var current = document.documentElement.getAttribute('data-theme') || 'light';
@@ -422,7 +427,6 @@
     });
   }
 
-  renderChips();
-  renderPrompts();
+  if (searchInput) initPrompts();
   renderPythonGuide();
 })();

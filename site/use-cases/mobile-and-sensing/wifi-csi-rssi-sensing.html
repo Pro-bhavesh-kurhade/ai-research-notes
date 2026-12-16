@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wi-Fi CSI &amp; RSSI Sensing with RavenScope and RuView | AI Research Notes</title>
+  <meta name="description" content="Explore whether a laptop and router can provide evidence of movement in a controlled room test." />
+  <meta property="og:title" content="Wi-Fi CSI &amp; RSSI Sensing with RavenScope and RuView" />
+  <meta property="og:description" content="Explore whether a laptop and router can provide evidence of movement in a controlled room test." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pro-bhavesh-kurhade.github.io/ai-research-notes/use-cases/mobile-and-sensing/wifi-csi-rssi-sensing.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5C5C'/%3E%3Cpath d='M9 10.5h14M9 16h10M9 21.5h7' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='22.5' cy='21' r='2.5' fill='%2399F6E4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('arn-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../../assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../../index.html#top" aria-label="AI Research Notes Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 7h14M5 12h10M5 17h6" />
+            <circle cx="18" cy="17" r="2" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="brand-text">AI Research Notes</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../../index.html#notes">Study Notes</a>
+        <a href="../../index.html#prompts">Prompts</a>
+        <a href="../../index.html#python">Python</a>
+        <a href="../../use-cases/index.html">Use Cases</a>
+        <a href="../../index.html#library">Folders</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="shareBtn" type="button" aria-label="Copy link to this page" title="Copy link">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes" target="_blank" rel="noopener noreferrer" aria-label="View repository on GitHub" title="GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Wi-Fi CSI &amp; RSSI Sensing with RavenScope and RuView</h1>
+        <nav class="hero-actions use-case-nav" aria-label="Use case links">
+          <a href="../../use-cases/index.html">Use Cases</a>
+          <a href="../../use-cases/index.html#mobile-and-sensing">Mobile &amp; Sensing</a>
+          <a href="../../use-cases/timeline.html">Master Timeline</a>
+          <a href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes/blob/main/use-cases/mobile-and-sensing/wifi-csi-rssi-sensing.md">View Markdown on GitHub</a>
+        </nav>
+      </div>
+    </section>
+    <div class="section">
+      <div class="container use-case-content">
+<h2>Problem &amp; Use Case</h2>
+<p>Explore whether a laptop and router can provide evidence of movement in a controlled room test.</p>
+<h2>Architecture / Setup</h2>
+<p>The plan compared an empty-room baseline with a walking trial on the same link. RSSI is a summary of received signal strength. CSI describes how the radio channel affects individual parts of the signal and requires supported capture hardware and drivers. The review compared Windows backend support, calibration and dashboard usability in RavenScope, RuView and SignalSense.</p>
+<p>Use a test space you control. Keep device positions fixed, mark the start and end of each trial and record which signal source the tool actually reports.</p>
+<h2>Folder Tree</h2>
+<p>Illustrative layout for public notes and example assets.</p>
+<pre><code class="language-text">wifi-sensing-notes/
+|-- test-plan.md
+|-- backend-comparison.md
+|-- dashboard-review.md
+`-- observations/
+    `-- sample-log.csv
+</code></pre>
+<h2>Benchmarks / Results</h2>
+<p>RavenScope showed one link at 2.8 Hz and a STILL reading. The run used ping response times as a proxy. The record contains no direct CSI capture or verified human detection.</p>
+<h2>Key Takeaways</h2>
+<p>Record the source of every sample before interpreting a dashboard label. Compare multiple still and walking runs with actual radio measurements before drawing conclusions about motion.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <p class="footer-title">Curated by Bhavesh Kurhade</p>
+        <p class="footer-meta">
+          Released under <a href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes/blob/main/site/LICENSE" target="_blank" rel="noopener noreferrer">The Unlicense</a> (Public Domain). Third-party video lectures belong to their respective creators.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://pro-bhavesh-kurhade.github.io/Pro-bhavesh-kurhade/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <button class="link-btn" id="footerShareBtn" type="button">Copy page link</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

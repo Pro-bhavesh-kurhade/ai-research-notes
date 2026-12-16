@@ -2,7 +2,7 @@
 
 **Live Website:** **https://pro-bhavesh-kurhade.github.io/ai-research-notes/**
 
-A curated, shareable knowledge base for my AI study notes, video breakdowns, research findings, PDFs, and practical AI workflows.
+A curated, shareable knowledge base for my AI study notes, video breakdowns, research findings, PDFs, and practical AI workflows. The use-case library covers local LLMs, AI agents, automation, Android, and Wi-Fi sensing.
 
 > Feel free to browse, download PDFs, or share any individual folder directly.
 
@@ -29,6 +29,13 @@ A curated, shareable knowledge base for my AI study notes, video breakdowns, res
 
 ---
 
+## Practical AI Use Cases
+
+- **[Open the Use-Case Library →](./use-cases/README.md)** - Project write-ups with setups, illustrative folder trees, and benchmark notes.
+- **[Master Build & Learning Timeline →](./use-cases/README.md#master-build--learning-timeline)** - A chronological log of experiments, prototypes, and research.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -40,9 +47,16 @@ ai-research-notes/
 ├── video-notes/            # Structured notes & PDFs from AI videos/courses
 │   ├── codewithharry-all-ai-concepts/
 │   └── apna-college-ai-oneshot/
+├── use-cases/              # Practical experiments and master timeline
+│   ├── local-llms/
+│   ├── ai-agents/
+│   ├── automation-and-apps/
+│   ├── mobile-and-sensing/
+│   └── README.md
 ├── site/                   # Static website (GitHub Pages & Vercel ready)
 │   ├── index.html
 │   ├── assets/
+│   ├── use-cases/          # Static project and timeline pages
 │   └── LICENSE             # The Unlicense (Public Domain)
 └── README.md               # Master index (this page)
 ```
@@ -53,6 +67,17 @@ ai-research-notes/
 - **Share everything:** Share `https://github.com/Pro-bhavesh-kurhade/ai-research-notes`
 - **Share one topic:** Open that folder (e.g., `video-notes/apna-college-ai-oneshot/`) and copy its URL or PDF link.
 - **Add a new entry:** Add a subfolder in `video-notes/` (or create a new top-level folder once you have real content) with a `README.md` and optional PDFs/assets, then link it from this page. For new prompts, append them to `prompts/README.md`; for Python guides, append them to `python/README.md`.
+
+---
+
+## Update the Use-Case Website
+
+Edit the project Markdown and index in `use-cases/`, then regenerate and commit the HTML in `site/use-cases/`.
+
+```bash
+python -m pip install markdown-it-py==4.2.0
+python .github/scripts/build_use_cases.py
+```
 
 ---
 

@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Master Build &amp; Learning Timeline | AI Research Notes</title>
+  <meta name="description" content="Experiments, builds and research in chronological order." />
+  <meta property="og:title" content="Master Build &amp; Learning Timeline" />
+  <meta property="og:description" content="Experiments, builds and research in chronological order." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pro-bhavesh-kurhade.github.io/ai-research-notes/use-cases/timeline.html" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F5C5C'/%3E%3Cpath d='M9 10.5h14M9 16h10M9 21.5h7' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='22.5' cy='21' r='2.5' fill='%2399F6E4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('arn-theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html#top" aria-label="AI Research Notes Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 7h14M5 12h10M5 17h6" />
+            <circle cx="18" cy="17" r="2" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span class="brand-text">AI Research Notes</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#notes">Study Notes</a>
+        <a href="../index.html#prompts">Prompts</a>
+        <a href="../index.html#python">Python</a>
+        <a href="../use-cases/index.html">Use Cases</a>
+        <a href="../index.html#library">Folders</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="shareBtn" type="button" aria-label="Copy link to this page" title="Copy link">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes" target="_blank" rel="noopener noreferrer" aria-label="View repository on GitHub" title="GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>Master Build &amp; Learning Timeline</h1>
+        <p class="hero-lead">Experiments, builds and research in chronological order.</p>
+        <nav class="hero-actions use-case-nav" aria-label="Use case links">
+          <a href="../use-cases/index.html">Use Cases</a>
+          <a href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes/blob/main/use-cases/README.md#master-build--learning-timeline">View Markdown on GitHub</a>
+        </nav>
+      </div>
+    </section>
+    <div class="section">
+      <div class="container use-case-content">
+<p>This table combines the consolidated Gemini and ChatGPT timeline with the more granular ChatGPT log and earlier milestones from the project history. Related entries use the most precise available time. Project history dates may come from chat records, Git or the appearance of a local copy. Dated ranges are ordered by their start, time ranges use their start time, and entries without a clock time follow timed entries for the same date. Undated sessions appear last.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Time</th>
+<th>Source</th>
+<th>Focus Area</th>
+<th>What I Built &amp; Learned</th>
+<th>Tools &amp; Tech Stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 Dec 2025</td>
+<td>—</td>
+<td>Project history</td>
+<td>First website request</td>
+<td>Requested a website in a saved Gemini session. A matching build was unverified.</td>
+<td>Gemini</td>
+</tr>
+<tr>
+<td>27 Mar 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td><a href="automation-and-apps/ocr-invoices-and-sector-charts.html">Early OCR study</a></td>
+<td>Explored reading scanned text with Python.</td>
+<td>Python, OCR</td>
+</tr>
+<tr>
+<td>Apr–May 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td>Early automation study</td>
+<td>Discussed GitHub, spreadsheet automation and an expense tracker.</td>
+<td>GitHub, VBA</td>
+</tr>
+<tr>
+<td>Jun–Jul 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td>Tracker and monitoring ideas</td>
+<td>Explored an annual tracker, market monitoring and a video downloader.</td>
+<td>Spreadsheets, media tooling</td>
+</tr>
+<tr>
+<td>6–28 Aug 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td>Python and PDF experiments</td>
+<td>Checked Python 3.14, explored bookmarks and chapter splitting, and received a racing game example.</td>
+<td>Python, PDF</td>
+</tr>
+<tr>
+<td>29 Sep–1 Oct 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td>Investment calculator and file sorting</td>
+<td>Designed an example recurring-investment calculator and explored automatic file sorting.</td>
+<td>Python, file automation</td>
+</tr>
+<tr>
+<td>12–21 Oct 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td><a href="automation-and-apps/ocr-invoices-and-sector-charts.html">InvoiceDesk and early app files</a></td>
+<td>InvoiceDesk appeared in Git. Copies of calculator, Drive scanner and early Tally project folders were recorded.</td>
+<td>Git, Drive, Tally</td>
+</tr>
+<tr>
+<td>23–24 Oct 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td>First portfolio and recruitment site history</td>
+<td>Website histories began. A GitHub Pages error and Android TV setup were investigated.</td>
+<td>GitHub Pages, Android TV</td>
+</tr>
+<tr>
+<td>1–5 Nov 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td>Library and TV utilities</td>
+<td>Collected tax chapters, saved CleanYourTV and prepared a document index.</td>
+<td>PDF, Android TV, ADB</td>
+</tr>
+<tr>
+<td>7–9 Nov 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td>Event and travel sites</td>
+<td>Travel archive and competition sites appeared in Git.</td>
+<td>Git, static sites</td>
+</tr>
+<tr>
+<td>18–30 Nov 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td>Media and planning files</td>
+<td>Saved media project material and a study planner.</td>
+<td>Local project records</td>
+</tr>
+<tr>
+<td>07 Dec 2026</td>
+<td>12:49–12:55</td>
+<td>Gemini</td>
+<td><a href="automation-and-apps/generative-ui-app.html">Local gateways, privacy and GenUI</a></td>
+<td>Mapped how a local gateway routes requests upstream, checked local versus remote data handling and cleaned up web and CLI dependencies and caches.</td>
+<td>Claude Desktop, Free Claude Code, OpenUI, Next.js, PowerShell</td>
+</tr>
+<tr>
+<td>08 Dec 2026</td>
+<td>11:57</td>
+<td>Gemini</td>
+<td><a href="local-llms/gguf-mnn-and-llama-cpp.html">Windows local runtime cleanup</a></td>
+<td>Stopped residual Ollama services and inventoried standalone GGUF weights before cleanup.</td>
+<td>PowerShell, Ollama, GGUF</td>
+</tr>
+<tr>
+<td>09 Dec 2026</td>
+<td>07:39–07:52</td>
+<td>Gemini</td>
+<td><a href="local-llms/kaggle-t4-endpoints.html">Vision-to-SVG deployment and Kaggle debugging</a></td>
+<td>Deployed Unlimited-SVG behind an OpenAI-compatible API. Resolved notebook, library and model-default issues. Recorded over 739k input tokens across 21 requests and over 368k in a VS Code/OpenCode view.</td>
+<td>Kaggle GPU, Transformers, PyTorch, FastAPI, Cloudflare Tunnel, Google AI Studio</td>
+</tr>
+<tr>
+<td>9–11 Dec 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td><a href="local-llms/gguf-mnn-and-llama-cpp.html">Windows local chat launcher</a></td>
+<td>A launcher, local chat interface and compressed model collection were recorded. The lineup and statement planning sessions appear individually below.</td>
+<td>llama.cpp, Python, HTML, GGUF</td>
+</tr>
+<tr>
+<td>10 Dec 2026</td>
+<td>02:51–03:00</td>
+<td>Gemini</td>
+<td><a href="local-llms/gguf-mnn-and-llama-cpp.html">Local LLM tuning and sizing</a></td>
+<td>Compared 0.8B through 9B models across a 16 GB laptop and Kaggle T4. The mixed log reports roughly 55–160+ tokens/s. Studied Flash Attention, Q8_0 cache, GPU layers, 4,096–8,192 context, terse prompting, and search and voice in Open WebUI.</td>
+<td>llama.cpp, LM Studio, Open WebUI, Qwen, Llama, Gemma</td>
+</tr>
+<tr>
+<td>10 Dec 2026</td>
+<td>05:30–05:57</td>
+<td>Gemini</td>
+<td><a href="local-llms/model-selection-mcda.html">Uncensored model MCDA</a></td>
+<td>Compared ten 4B–35B-A3B GGUF variants with weights of 35% RAM fit, 30% tool calling, 20% benign-task refusal and 15% context.</td>
+<td>HauhauCS Qwen3.5, Heretic GGUF, OpenCode</td>
+</tr>
+<tr>
+<td>11 Dec 2026</td>
+<td>Project Thread</td>
+<td>ChatGPT</td>
+<td><a href="local-llms/model-selection-mcda.html">AI model lineup research</a></td>
+<td>Compared DeepSeek, Kimi, Qwen and Nemotron lineups, naming and suitability.</td>
+<td>MCDA, local LLMs</td>
+</tr>
+<tr>
+<td>11 Dec 2026</td>
+<td>Project Thread</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/bank-statement-inventory.html">Bank statement automation</a></td>
+<td>Designed a report-only scan across local drives and Google Drive, with a master inventory and an approval step for later changes.</td>
+<td>Python, Google Drive Desktop, OpenCode, Ollama, OpenRouter</td>
+</tr>
+<tr>
+<td>12 Dec 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td>Public web work and reference files</td>
+<td>An event site appeared in Git. A study guide and employer research directory were prepared.</td>
+<td>Git, research notes</td>
+</tr>
+<tr>
+<td>13 Dec 2026</td>
+<td>11:31 IST</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/moto-g54-offline-llms.html">Mobile model selection</a></td>
+<td>Confirmed the Moto G54 has 8 GB RAM and evaluated offline model size and memory requirements.</td>
+<td>Android, MNN Chat</td>
+</tr>
+<tr>
+<td>13 Dec 2026</td>
+<td>13:08 IST</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/moto-g54-offline-llms.html">Mobile CPU benchmark</a></td>
+<td>Recorded Qwen3.5-2B-MNN at 40.9 tokens/s prefill, 7.0 tokens/s decode and 1.6 GB peak RAM. Gemma results were incomplete.</td>
+<td>MNN, Qwen, Gemma</td>
+</tr>
+<tr>
+<td>13 Dec 2026</td>
+<td>19:26 IST</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/moto-g54-offline-llms.html">PocketPal shortlist</a></td>
+<td>Selected a 2.71 GB Qwen3.5-4B Q4_K_M candidate with vision support.</td>
+<td>PocketPal, GGUF, Hugging Face</td>
+</tr>
+<tr>
+<td>13 Dec 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td><a href="mobile-and-sensing/wifi-csi-rssi-sensing.html">Router and network reports</a></td>
+<td>Saved router measurements and network reports. The individual phone benchmarks appear above.</td>
+<td>PowerShell, Node.js, CSV, JSON</td>
+</tr>
+<tr>
+<td>13 Dec 2026</td>
+<td>Project Thread</td>
+<td>ChatGPT</td>
+<td><a href="ai-agents/desktop-computer-use.html">Agent permissions</a></td>
+<td>Investigated device control and permission prompts.</td>
+<td>Android, AI agents</td>
+</tr>
+<tr>
+<td>14 Dec 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td><a href="automation-and-apps/ocr-invoices-and-sector-charts.html">Invoice and AI library updates</a></td>
+<td>Updated invoice checks, saved a synthetic scan, worked on audit reading layouts and organized the AI study library.</td>
+<td>Python, PDF, Git</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>13:35 IST</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/wifi-csi-rssi-sensing.html">Wi-Fi sensing test plan</a></td>
+<td>Planned an empty-room baseline and a walking test with a laptop and router.</td>
+<td>RavenScope, Windows</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>14:25 IST</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/wifi-csi-rssi-sensing.html">Sensing repo comparison</a></td>
+<td>Compared calibration and Windows backend support across three repos.</td>
+<td>RuView, SignalSense, RavenScope</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>14:30 IST</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/wifi-csi-rssi-sensing.html">RuView guide</a></td>
+<td>Investigated Windows setup and how received signal strength can indicate movement.</td>
+<td>RuView, RSSI</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>14:37 IST</td>
+<td>ChatGPT</td>
+<td><a href="ai-agents/desktop-computer-use.html">Explaining Sam Altman's demo</a></td>
+<td>Explored live screen observation, desktop actions, streaming feedback and latency.</td>
+<td>OpenAI Skydive, multimodal AI</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>14:44 IST</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/wifi-csi-rssi-sensing.html">RavenScope test</a></td>
+<td>Observed one link, 2.8 Hz and a STILL reading. The run used ping proxy data, so human detection remained unverified.</td>
+<td>RavenScope, Python</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>15:50 IST</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/idroid-vulkan-diagnostics.html">Apple services on Android</a></td>
+<td>Reviewed hosted and self-hosted iMessage and FaceTime options.</td>
+<td>OpenBubbles, BlueBubbles</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>16:52 IST</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/idroid-vulkan-diagnostics.html">iDroid device check</a></td>
+<td>Checked 8 GB RAM, kernel 5.10.240 and 42.2 GB free space against a stated 50 GB requirement.</td>
+<td>Moto G54, Android, iDroid</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>17:06 IST</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/idroid-vulkan-diagnostics.html">iDroid graphics failure</a></td>
+<td>Traced the failed launch to the PowerVR driver reporting Vulkan 1.1.170 against a Vulkan 1.3 runtime requirement.</td>
+<td>iDroid, Vulkan, PowerVR BXM-8-256</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>17:11 IST</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/idroid-vulkan-diagnostics.html">Android process limits</a></td>
+<td>Investigated child-process limits and checked battery optimisation.</td>
+<td>Android</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>18:26 IST</td>
+<td>ChatGPT</td>
+<td><a href="ai-agents/desktop-computer-use.html">Local computer-use agents</a></td>
+<td>Ranked candidates for an i3-1315U laptop with 16 GB RAM. Compared browser-specialised and desktop-control tools.</td>
+<td>Fara, Agent S, UI-TARS, Open Interpreter</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>18:43 IST</td>
+<td>ChatGPT</td>
+<td><a href="ai-agents/coding-agents-and-mcp.html">AI ecosystem and adoption</a></td>
+<td>Mapped model, assistant, coding and computer-use categories. Applied Pareto analysis to reported AI-chat traffic.</td>
+<td>ChatGPT, Gemini, Claude, Grok</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td><a href="automation-and-apps/ocr-invoices-and-sector-charts.html">AI library and sector records</a></td>
+<td>Saved sector data and added a twentieth prompt to the study library. The device, sensing and agent sessions appear above.</td>
+<td>Git, CSV</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>Project Thread</td>
+<td>ChatGPT</td>
+<td><a href="ai-agents/coding-agents-and-mcp.html">Agent architecture</a></td>
+<td>Compared models, development environments, agent frameworks and execution tools.</td>
+<td>Dots, Muse, Antigravity, Skydive, Open Interpreter</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>Project Thread</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/wifi-csi-rssi-sensing.html">Sensing UI</a></td>
+<td>Reviewed dashboard usability and automatic calibration options.</td>
+<td>Impeccable, RavenScope</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>Project Thread</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/ocr-invoices-and-sector-charts.html">Synthetic invoice workflow</a></td>
+<td>Reviewed PDF generation and scan effects for OCR test data.</td>
+<td>Python, ReportLab, PyMuPDF, NumPy, Pillow</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>Project Thread</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/ocr-invoices-and-sector-charts.html">Sector performance visualisation</a></td>
+<td>Specified six return periods, a heatmap, diverging bars, verified market data and PNG/PDF exports.</td>
+<td>Python, Matplotlib, Pandas, NSE</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>Project Thread</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/wifi-csi-rssi-sensing.html">Through-wall sensing research</a></td>
+<td>Requested a plain-language article for an Indian audience.</td>
+<td>Video research, technical writing</td>
+</tr>
+<tr>
+<td>15 Dec 2026</td>
+<td>Project Thread</td>
+<td>ChatGPT</td>
+<td><a href="mobile-and-sensing/idroid-vulkan-diagnostics.html">Galaxy M32 custom ROMs</a></td>
+<td>Explored device compatibility and firmware choices.</td>
+<td>Android, Samsung</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>00:42 IST</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">Rust fundamentals</a></td>
+<td>Explored syntax, ownership, borrowing and Cargo from a Python background.</td>
+<td>Rust, Cargo, Python</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>00:43 IST</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">RustyFiles research</a></td>
+<td>Reviewed the developer's 237 ms versus 1,148 ms listing benchmark for 100,000 files.</td>
+<td>RustyFiles, Windows Explorer, GitHub</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>00:51 IST</td>
+<td>ChatGPT</td>
+<td><a href="ai-agents/desktop-computer-use.html">Freefall vs Skydive</a></td>
+<td>Compared operating system support and release availability. Later guidance reported a Windows preview for Freefall.</td>
+<td>Freefall, Skydive</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>08:34 IST</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">RustPython architecture</a></td>
+<td>Investigated embedding, portability and why RustPython was created.</td>
+<td>RustPython, CPython, WebAssembly</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>08:35 IST</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">Interpreter comparison</a></td>
+<td>Ranked five runtimes by suitability. The scores were judgment-based.</td>
+<td>CPython, PyPy, GraalPy, RustPython, MicroPython</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>08:35 IST</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">Rust learning plan</a></td>
+<td>Outlined 30 days of practice through a financial file-processing project.</td>
+<td>Rust, Cargo, CSV, JSON</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>09:53 IST</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">Repo Tryout Roadmap</a></td>
+<td>Sequenced repo trials across Rust, Windows apps, Python integration, local AI and Android. Proposed a reconciliation capstone.</td>
+<td>GitHub, Rust, Python</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>09:59 IST</td>
+<td>ChatGPT</td>
+<td><a href="ai-agents/desktop-computer-use.html">Install Freefall Guide</a></td>
+<td>Prepared an Antigravity prompt for installer verification and demo testing. Installation status remained unconfirmed.</td>
+<td>Antigravity, Freefall, Windows MSI</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>10:19 IST</td>
+<td>ChatGPT</td>
+<td><a href="ai-agents/desktop-computer-use.html">Freefall Overview</a></td>
+<td>Mapped screen capture, model decisions, approval, mouse and keyboard actions, and verification. Reviewed resource requirements.</td>
+<td>Freefall, Windows</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>10:27 IST</td>
+<td>ChatGPT</td>
+<td><a href="ai-agents/desktop-computer-use.html">AI shopping comparison</a></td>
+<td>Compared Freefall, Skydive and ChatGPT for product research.</td>
+<td>Freefall, Skydive, ChatGPT</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>10:38 IST</td>
+<td>ChatGPT</td>
+<td><a href="ai-agents/desktop-computer-use.html">Amazon shopping test</a></td>
+<td>Shortlisted five gym shoes at ₹568 to ₹999 through ChatGPT. Explored fit returns and outstanding seller checks.</td>
+<td>ChatGPT, Amazon</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>10:55 IST</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">RustDesk installation</a></td>
+<td>Reported installing RustDesk after comparing Android-to-PC remote control options.</td>
+<td>RustDesk, Windows, Android</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>11:10 IST</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">Quill RAM comparison</a></td>
+<td>Installed Quill and compared 129 MB with Telegram Desktop's 443.5 MB, a 70.9% reduction in that snapshot.</td>
+<td>Quill, Telegram Desktop</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>11:34 IST</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">RustyFiles benchmark review</a></td>
+<td>Reviewed published figures of 52 MB versus 87 MB RAM for Explorer and warm speedups of 11.4× to 23.5×.</td>
+<td>RustyFiles, Windows Explorer</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>13:12 IST</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">RustyFiles keyboard debugging</a></td>
+<td>Verified Ctrl+L opened two drive roots. Isolated arrow-key behaviour to the sidebar.</td>
+<td>RustyFiles, Windows</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>13:17 IST</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">RustyFiles navigation workaround</a></td>
+<td>Configured some folder and drive tabs. Tested Ctrl+Tab and Ctrl+Shift+Tab.</td>
+<td>RustyFiles, Windows</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>—</td>
+<td>Project history</td>
+<td><a href="local-llms/model-selection-mcda.html">Model compatibility and consolidation</a></td>
+<td>Saved llmfit, recorded remote-desktop setup activity and consolidated the AI research timeline.</td>
+<td>llmfit, RustDesk, project logs</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>Project Thread</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">RustyFiles installation</a></td>
+<td>Reported installing and opening the app. Explored its built-in speed test.</td>
+<td>RustyFiles, Windows</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>Project Thread</td>
+<td>ChatGPT</td>
+<td><a href="ai-agents/coding-agents-and-mcp.html">Desktop AI app comparison</a></td>
+<td>Compared ChatGPT Desktop and Codex for AI assistance and coding.</td>
+<td>ChatGPT Desktop, Codex</td>
+</tr>
+<tr>
+<td>16 Dec 2026</td>
+<td>Project Thread</td>
+<td>ChatGPT</td>
+<td><a href="automation-and-apps/rust-desktop-apps.html">Language adoption</a></td>
+<td>Explored multiyear programming language trends and Rust app alternatives.</td>
+<td>GitHub, developer surveys</td>
+</tr>
+<tr>
+<td>Undated session</td>
+<td>—</td>
+<td>Gemini</td>
+<td><a href="local-llms/gguf-mnn-and-llama-cpp.html">AI foundations and cloud architecture</a></td>
+<td>Studied weights, layers, attention, backpropagation and RLHF. Reviewed Kaggle containers, session memory, persistent dataset inputs and KV prefix caching.</td>
+<td>Kaggle T4, Docker, Jupyter, PyTorch, CUDA</td>
+</tr>
+<tr>
+<td>Undated session</td>
+<td>—</td>
+<td>Gemini</td>
+<td><a href="automation-and-apps/tata-punch-ev-scroll-site.html">3D scroll design and local agents</a></td>
+<td>Configured scroll-craft and specified a five-beat Tata Punch EV site. Also mapped Claude Code uses for GST/CSV reconciliation, media batches and PDF extraction.</td>
+<td>Claude Code, Three.js, Playwright, FFmpeg</td>
+</tr>
+<tr>
+<td>Undated session</td>
+<td>—</td>
+<td>Gemini</td>
+<td><a href="automation-and-apps/android-tv-drive-viewer.html">Native Android TV engineering</a></td>
+<td>Studied the Android build and signing pipeline. Designed a Kotlin Drive viewer with proposed device authentication, protected local tokens, D-pad focus and Media3 playback.</td>
+<td>Kotlin, Compose for TV, Media3, Drive, ADB</td>
+</tr>
+<tr>
+<td>Undated session</td>
+<td>—</td>
+<td>Gemini</td>
+<td><a href="ai-agents/opencode-startup-tokens.html">OpenCode token audit and hybrid routing</a></td>
+<td>Reduced recorded startup context from about 15,800 to 6,500–7,500 tokens. Tuned the local server and reviewed a cloud Nemotron model with a reported rate near 98 tokens/s.</td>
+<td>OpenCode, llama-server, MCP, NVIDIA Nemotron</td>
+</tr>
+<tr>
+<td>Undated session</td>
+<td>—</td>
+<td>Gemini</td>
+<td><a href="automation-and-apps/generative-ui-app.html">GenUI, knowledge systems and IndiaAI</a></td>
+<td>Scaffolded a GenUI app, compared Vercel AI SDK and LangGraph, and explored instructions, skills, notebooks, self-hosted tools, MCP registries and the IndiaAI Mission.</td>
+<td>Vercel AI SDK, LangGraph, Gemini Notebooks, MCP, IndiaAI</td>
+</tr>
+</tbody>
+</table>
+</div>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <p class="footer-title">Curated by Bhavesh Kurhade</p>
+        <p class="footer-meta">
+          Released under <a href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes/blob/main/site/LICENSE" target="_blank" rel="noopener noreferrer">The Unlicense</a> (Public Domain). Third-party video lectures belong to their respective creators.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Pro-bhavesh-kurhade/ai-research-notes" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://pro-bhavesh-kurhade.github.io/Pro-bhavesh-kurhade/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <button class="link-btn" id="footerShareBtn" type="button">Copy page link</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>
